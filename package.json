@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "gradi": "node gradi.mjs",
     "dev": "wrangler dev --test-scheduled",
     "deploy": "wrangler deploy",
     "test": "node --test test/*.test.js"

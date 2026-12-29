@@ -2,6 +2,13 @@
 
 Statičan sajt (`public/`) i mali Cloudflare Worker (`src/worker.js`) koji svakih 15 minuta povlači objave s Instagrama.
 
+## Stranice
+
+Tekst stranica je u `strane/` (index, radovi, usluge, marketing, o-nama, kontakt), a zajednički meni i podnožje u `strane/_okvir.html`.
+`npm run gradi` ih složi u `public/`. Fajlove `public/*.html` ne mijenjaj ručno. Pri objavi se to radi samo.
+
+Fontovi: Boldonse (naslovi), Special Gothic (tekst), Special Gothic Expanded One (dugmad). Boje su na vrhu `public/site.css`.
+
 ## 1. Slike, hero video i kontakt
 
 Ubaci fajlove u `public/media/` (imena su u `public/media/README.txt`).

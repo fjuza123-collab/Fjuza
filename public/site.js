@@ -29,11 +29,14 @@ document.documentElement.classList.add('js');
 $('god').textContent = Math.max(2026, new Date().getFullYear());
 
 /* traka s klijentima: znak između imena i kopija za petlju */
-const klijenti = $('klijenti'), imena = klijenti.querySelector('ul');
+const klijenti = $('klijenti');
+if (klijenti) {
+const imena = klijenti.querySelector('ul');
 for (const li of imena.children) li.append(znak(''));
 const kopija = imena.cloneNode(true); kopija.setAttribute('aria-hidden', 'true');
 imena.after(kopija);
 klijenti.onclick = () => klijenti.classList.toggle('stoji');
+}
 
 /* navigacija */
 const nav = $('linkovi'), meni = $('meni');
@@ -55,12 +58,13 @@ const veze = [
   SAJT.email && ['mailto:' + SAJT.email, SAJT.email],
 ].filter(Boolean);
 for (const [href, textContent] of veze) {
-  $('kontakti').append(el('a', { className: 'btn linija', href, textContent }));
+  $('veliki')?.append(el('span', { textContent: href.startsWith('tel') ? 'Zovi' : 'Piši' }), el('a', { href, textContent }));
   $('podnozje').append(el('a', { href, textContent }));
 }
 
 /* hero video: na telefonu uspravni kadar */
 const hero = $('hero'), pauza = $('pauza');
+if (hero) {
 const uspravno = matchMedia('(max-width:900px) and (orientation:portrait)').matches ? 'media/hero-mobile' : 'media/hero';
 const stanje = () => pauza.textContent = hero.paused ? 'Pusti video' : 'Pauziraj video';
 hero.onplay = hero.onpause = stanje;
@@ -68,6 +72,7 @@ pauza.onclick = () => { klijenti.classList.toggle('stoji', !hero.paused); hero.p
 hero.poster = uspravno + '.jpg';
 hero.oncanplay = () => { hero.oncanplay = null; pauza.hidden = false; if (mirno) stanje(); else hero.play().catch(stanje) };
 hero.src = uspravno + '.mp4';
+}
 
 /* portreti: dok nema fotografije, stoji inicijal */
 document.querySelectorAll('.portret img').forEach(img => {
@@ -80,7 +85,8 @@ const datum = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getD
 const naziv = o => (o.caption || '').split('\n')[0].slice(0, 110) || 'Objava s Instagrama';
 const tagovi = o => new Set(((o.caption || '').toLowerCase().match(/#[\p{L}\p{N}_]+/gu) || []).map(t => t.slice(1).normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')));
 
-const prikaz = $('prikaz');
+const prikaz = $('prikaz'), radovi = $('videi');
+if (radovi) {
 function prikazi(o) {
   const dijelovi = o.children?.length ? o.children : [o];
   $('traka').replaceChildren(...dijelovi.map(d => d.type === 'VIDEO' && d.src
@@ -124,9 +130,10 @@ function rasporedi(objave) {
     return [ime, o];
   });
   $('videi').replaceChildren(...nadji(VIDEI, o => o.type === 'VIDEO').map(([i, o]) => polje('stub', i, o)));
-  $('fotke').replaceChildren(...nadji(FOTKE, o => o.type !== 'VIDEO').map(([i, o]) => polje('foto', i, o)));
+  $('fotke')?.replaceChildren(...nadji(FOTKE, o => o.type !== 'VIDEO').map(([i, o]) => polje('foto', i, o)));
 }
 function mreza(objave) {
+  if (!$('mreza')) return;
   let n = PO_STRANI;
   const crtaj = () => {
     $('mreza').replaceChildren(...objave.slice(0, n).map(o => {
@@ -142,7 +149,7 @@ function mreza(objave) {
   crtaj();
 }
 function rezerva() {
-  $('mreza').replaceChildren(...NATPISI.map(([t, k]) => {
+  $('mreza')?.replaceChildren(...NATPISI.map(([t, k]) => {
     const a = el('a', { className: 'plocica natpis ' + k }, znak(''), t);
     a.href = document.querySelector('[data-ig]').href; return a;
   }));
@@ -152,4 +159,5 @@ fetch('api/instagram').then(r => r.ok ? r.json() : Promise.reject(r.status)).the
   if (/^[\w.]+$/.test(d.username || '')) linkovi(d.username);
   rasporedi(d.posts); if (d.posts.length) mreza(d.posts); else rezerva();
 }).catch(() => {}); // ostaju pločice, sajt radi i bez Instagrama
+}
 }

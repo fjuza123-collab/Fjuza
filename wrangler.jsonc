@@ -3,6 +3,7 @@
   "name": "basalt-media",
   "main": "src/worker.js",
   "compatibility_date": "2026-10-01",
+  "build": { "command": "node gradi.mjs" },
   "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/media/*"] },
   // bez "id": wrangler sam napravi KV pri prvom deployu
   "kv_namespaces": [{ "binding": "IG" }],

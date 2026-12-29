@@ -1,0 +1,68 @@
+<!-- {"naslov":"BASALT Media","opis":"Video, fotografija i marketing iz Tuzle. Promo videi, eventi, vođenje društvenih mreža, oglasi, dizajn i web stranice. Ranije FocusTuzla."} -->
+<section id="top">
+  <video id="hero" poster="media/hero.jpg" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <div class="vinjeta"></div>
+  <div class="uvod">
+    <h1><span>Nastalo u vatri.</span> <span>Napravljeno da traje.</span></h1>
+    <div>
+      <p>Mi smo BASALT Media iz Tuzle. Snimamo i fotografišemo evente, brendove i muziku, a firmama vodimo društvene mreže od plana do objave.</p>
+      <p class="akcije"><a class="btn" href="kontakt.html">Rezerviši termin</a><a class="btn linija" href="radovi.html">Pogledaj radove</a></p>
+    </div>
+  </div>
+  <button id="pauza" hidden>Pauziraj video</button>
+</section>
+
+<!-- s kim smo radili: traka, site.js dodaje kopiju da se vrti bez prekida -->
+<section class="radili" aria-labelledby="skim">
+  <p id="skim">S kim smo dosad radili</p>
+  <div id="klijenti"><div class="niz"><ul>
+    <li>Mozaik</li>
+    <li>Kod Bagija</li>
+    <li>Wizard</li>
+    <li>Frenkie</li>
+    <li>Ostraković</li>
+    <li>Chronvale</li>
+    <li>Barzfreak</li>
+    <li>Amanet Wear</li>
+    <li>Burgerica</li>
+    <li>Herbos</li>
+    <li>VAG Fest</li>
+    <li>Tuzla Film Festival</li>
+    <li>Graffiti Jam Unity</li>
+  </ul></div></div>
+</section>
+
+<section class="sir par">
+  <h2>Jedan snima. Drugi fotografiše.</h2>
+  <div><p>Bazalt je kamen koji je nekad bio lava. Tako i mi radimo: energija s terena, pa strpljiva montaža.</p>
+  <p><a class="vise" href="o-nama.html">Upoznaj nas</a></p></div>
+</section>
+
+<section class="sir spoj">
+  <div class="glava"><h2>Radovi</h2><a class="vise" href="radovi.html">Svi radovi</a></div>
+  <div class="stubovi" id="videi"></div>
+</section>
+
+<section class="ploca">
+  <div class="sir">
+    <div class="glava"><h2>Šta radimo</h2><a class="vise" href="usluge.html">Sve usluge</a></div>
+    <nav class="redovi" aria-label="Usluge">
+      <a href="usluge.html#snimamo"><b>Snimamo</b><span>Promo, eventi, spotovi, vjenčanja, dron i fotografija.</span></a>
+      <a href="marketing.html"><b>Promovišemo</b><span>Društvene mreže, oglasi i kampanje, od plana do izvještaja.</span></a>
+      <a href="usluge.html#dizajniramo"><b>Dizajniramo</b><span>Objave, vizuelni identitet, štampa i web stranice.</span></a>
+    </nav>
+  </div>
+</section>
+
+<section id="poziv">
+  <div class="sir">
+    <h2>Radimo nešto?</h2>
+    <div><p>Pošalji nam datum i mjesto, ili čime se baviš. Javljamo se s cijenom i planom.</p>
+    <p class="akcije"><a class="btn" href="kontakt.html">Kontakt</a><a class="btn linija" data-dm>Piši na Instagram</a></p></div>
+  </div>
+</section>
+<dialog id="prikaz" aria-label="Objava s Instagrama">
+  <button id="zatvori">Zatvori</button>
+  <div class="traka" id="traka"></div>
+  <div class="opis"><p id="tekst"></p><div id="listaj" hidden><button class="btn linija" data-k="-1">Prethodna</button><button class="btn linija" data-k="1">Sljedeća</button></div><a class="btn" id="original">Otvori na Instagramu</a></div>
+</dialog>
