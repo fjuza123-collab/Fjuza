@@ -8,7 +8,7 @@
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bazalt);color:var(--so);color-scheme:dark;font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd{margin:0}
-h1,h2,h3,dt{font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:1;text-wrap:balance}
+h1,h2,h3{font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;line-height:1;text-wrap:balance}
 h2{font-size:clamp(32px,5.4vw,76px)}
 h3{font-size:clamp(22px,2.4vw,32px)}
 a{color:inherit;text-underline-offset:4px}
@@ -27,7 +27,7 @@ img,video{display:block;max-width:100%}
 header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px var(--g);transition:background .3s}
 header.puno{background:var(--bazalt)}
 header nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)}
-header nav a:not(.btn){text-decoration:none;font-weight:600;padding:12px 0}
+header nav a{white-space:nowrap}header nav a:not(.btn){text-decoration:none;font-weight:600;padding:12px 0}
 header nav a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--lava);text-decoration-thickness:3px}
 #meni{display:none}
 
@@ -62,10 +62,25 @@ h1{font-size:clamp(32px,5.2vw,78px);letter-spacing:-.03em}
 .znak{position:absolute;inset:0;margin:auto;width:46%;height:46%;opacity:.16}
 a.stub{text-decoration:none}
 
-#usluge{padding-top:0}
-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px clamp(24px,4vw,64px);margin-top:clamp(28px,4vw,56px)}
-dl div{border-top:2px solid var(--linija);padding-top:20px}
-dt{font-size:clamp(20px,1.9vw,26px);margin-bottom:10px}dd{color:#C9C6BF}
+.usluge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px clamp(28px,4vw,64px);margin-top:clamp(28px,4vw,56px)}
+.usluge>div{border-top:2px solid var(--linija);padding-top:22px}
+.usluge>div:nth-child(2){border-color:var(--lava)}
+dl{margin-top:26px}
+dt{font-weight:700;font-stretch:100%;text-transform:none;letter-spacing:0;font-size:19px;line-height:1.3}
+dd{color:#C9C6BF;margin:4px 0 20px;max-width:38ch}
+
+#marketing{background:var(--so);color:var(--bazalt)}
+.dva{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:end}
+.dva h2{font-size:clamp(28px,4.1vw,58px)}.dva h2 span{display:block}
+.dva p{font-size:19px;margin-bottom:22px}
+#marketing .btn:hover{background:var(--bazalt);color:var(--so)}
+#mjesec{margin:clamp(44px,6vw,88px) 0 0}
+/* šest stubova koji rastu kroz mjesec */
+ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.8vw,12px);align-items:end}
+li{background:var(--bazalt);color:#D8D4CB;font-size:16px;line-height:1.4;padding:calc(56px + var(--i)*30px) clamp(12px,1.3vw,20px) 22px;min-height:calc(250px + var(--i)*30px);clip-path:polygon(0 34px,100% 0,100% 100%,0 100%)}
+li b{display:block;color:var(--so);font-weight:800;font-stretch:110%;font-size:clamp(15px,1.35vw,20px);line-height:1.1;margin-bottom:10px}
+li:nth-child(1){--i:0}li:nth-child(2){--i:1}li:nth-child(3){--i:2}li:nth-child(4){--i:3}li:nth-child(5){--i:4}li:nth-child(6){--i:5;background:var(--lava);color:var(--bazalt)}
+li:nth-child(6) b{color:var(--bazalt)}
 
 #foto{background:var(--so);color:var(--bazalt)}
 .fotke{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:clamp(8px,1vw,14px)}
@@ -113,18 +128,20 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
 .opis{padding:72px 24px 24px;display:flex;flex-direction:column;gap:24px;align-items:flex-start;justify-content:space-between}
 #tekst{white-space:pre-line;overflow-wrap:anywhere;max-height:50dvh;overflow:auto}
 
+@media(max-width:1000px) and (min-width:901px){header nav{gap:14px}}
 @media(max-width:900px){
   .js #meni{display:inline-flex;min-height:44px;padding:0 16px}
   .js header nav{position:absolute;inset:100% 0 auto;display:none;flex-direction:column;align-items:flex-start;gap:0;background:var(--bazalt);padding:12px var(--g) 28px}
   .js header nav.otvoren{display:flex}header nav a:not(.btn){font-size:22px;padding:10px 0}header nav .btn{margin-top:14px}
-  .uvod,#onama,#kontakt .sir{grid-template-columns:minmax(0,1fr)}
-  dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .uvod,#onama,.dva,#kontakt .sir{grid-template-columns:minmax(0,1fr)}
+  .usluge{grid-template-columns:minmax(0,1fr)}.usluge dl{columns:2;column-gap:32px}.usluge dl dt{break-after:avoid}.usluge dl dd{break-before:avoid}
+  ol{grid-template-columns:repeat(3,minmax(0,1fr))}li{--i:0!important;min-height:210px}
   .fotke{grid-template-columns:repeat(2,minmax(0,1fr))}.foto{height:auto;aspect-ratio:4/5}
   .mreza{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:640px){
   .stubovi{grid-template-columns:repeat(2,minmax(0,1fr))}.stubovi .stub{aspect-ratio:9/16;--rez:44px}
-  dl,.ljudi,footer{grid-template-columns:minmax(0,1fr)}dl{gap:26px}
+  .ljudi,footer{grid-template-columns:minmax(0,1fr)}.usluge dl{columns:1}ol{grid-template-columns:repeat(2,minmax(0,1fr))}
   .mreza{grid-template-columns:repeat(2,minmax(0,1fr))}
   dialog[open]{grid-template-columns:minmax(0,1fr)}.traka>*{height:62dvh}.opis{padding-top:20px}#tekst{max-height:none}
 }
