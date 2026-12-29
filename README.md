@@ -2,14 +2,14 @@
 
 Statičan sajt (`public/`) i mali Cloudflare Worker (`src/worker.js`) koji svakih 15 minuta povlači objave s Instagrama.
 
-## 1. Slike i hero video
+## 1. Slike, hero video i kontakt
 
-Ubaci fajlove u `public/media/` (imena su u `public/media/README.txt`). Dok nema `hero.mp4`, stoji nacrtani objektiv.
+Ubaci fajlove u `public/media/` (imena su u `public/media/README.txt`).
 Video pripremi ovako:
 
     ffmpeg -i render.mov -an -vf "scale=1920:-2,fps=25" -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -movflags +faststart public/media/hero.mp4
 
-Email i telefon upiši na vrhu `public/site.js`. Prazno polje se ne prikazuje.
+Email i telefon su na vrhu `public/site.js`. Prazno polje se ne prikazuje.
 
 ## 2. Instagram token
 

@@ -31,17 +31,17 @@ header nav a{white-space:nowrap}header nav a:not(.btn){text-decoration:none;font
 header nav a:not(.btn):hover{text-decoration:underline;text-decoration-color:var(--lava);text-decoration-thickness:3px}
 #meni{display:none}
 
-#top{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;background:#131315}
-#hero,#objektiv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#hero{opacity:0;transition:opacity .8s}#hero.ide{opacity:1}
+#top{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end;background:#09090a}
+#hero{position:absolute;left:0;top:-9%;width:100%;height:100%;object-fit:cover}
 /* vinjeta: jaka odozdo da naslov uvijek ima kontrast, blaga gore i po rubovima */
 .vinjeta{position:absolute;inset:0;background:
   linear-gradient(0deg,#1A1A1C 0,rgba(26,26,28,.94) 16%,rgba(26,26,28,.72) 36%,rgba(26,26,28,.28) 56%,rgba(26,26,28,0) 74%),
   linear-gradient(180deg,rgba(26,26,28,.7),rgba(26,26,28,0) 18%),
   radial-gradient(ellipse at 50% 42%,rgba(26,26,28,0) 52%,rgba(26,26,28,.6))}
-.uvod{position:relative;width:100%;max-width:1360px;margin-inline:auto;padding:0 var(--g) clamp(32px,6vh,72px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);align-items:end}
-h1{font-size:clamp(32px,5.2vw,78px);letter-spacing:-.03em}
-.uvod p{max-width:46ch}.uvod .akcije{margin-top:22px}
+.uvod{position:relative;width:100%;max-width:1360px;margin-inline:auto;padding:0 var(--g) clamp(32px,6vh,72px);display:grid;gap:22px}
+.uvod>div{display:flex;flex-wrap:wrap;gap:20px 48px;align-items:center;justify-content:space-between}
+h1{font-size:clamp(25px,5vw,76px);letter-spacing:-.03em}h1 span{display:block}
+.uvod p{max-width:58ch}
 #pauza{position:absolute;right:var(--g);top:84px;min-height:44px;padding:0 14px;font-size:14px;background:rgba(26,26,28,.75);color:var(--so)}
 
 #onama{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px clamp(32px,6vw,96px);align-items:end}
@@ -115,7 +115,7 @@ article a{padding:8px 0;font-weight:600;text-decoration-color:var(--lava)}
 
 footer{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;padding-block:72px 32px}
 footer p{margin-top:18px;max-width:38ch;color:#C9C6BF}
-footer nav{display:grid;justify-items:start;align-content:start}footer nav a{padding:9px 0;text-decoration:none}footer nav a:hover{text-decoration:underline}
+footer nav{display:grid;justify-items:start;align-content:start}#podnozje{display:contents}footer nav a{overflow-wrap:anywhere;padding:9px 0;text-decoration:none}footer nav a:hover{text-decoration:underline}
 footer .sitno{grid-column:1/-1;border-top:2px solid var(--linija);padding-top:22px;max-width:none;font-size:14px;color:var(--sivo)}
 
 dialog{width:min(1000px,100vw - 24px);max-width:none;max-height:calc(100dvh - 24px);padding:0;border:0;background:var(--bazalt);color:var(--so);overflow:auto}
@@ -133,12 +133,13 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   .js #meni{display:inline-flex;min-height:44px;padding:0 16px}
   .js header nav{position:absolute;inset:100% 0 auto;display:none;flex-direction:column;align-items:flex-start;gap:0;background:var(--bazalt);padding:12px var(--g) 28px}
   .js header nav.otvoren{display:flex}header nav a:not(.btn){font-size:22px;padding:10px 0}header nav .btn{margin-top:14px}
-  .uvod,#onama,.dva,#kontakt .sir{grid-template-columns:minmax(0,1fr)}
+  #onama,.dva,#kontakt .sir{grid-template-columns:minmax(0,1fr)}
   .usluge{grid-template-columns:minmax(0,1fr)}.usluge dl{columns:2;column-gap:32px}.usluge dl dt{break-after:avoid}.usluge dl dd{break-before:avoid}
   ol{grid-template-columns:repeat(3,minmax(0,1fr))}li{--i:0!important;min-height:210px}
   .fotke{grid-template-columns:repeat(2,minmax(0,1fr))}.foto{height:auto;aspect-ratio:4/5}
   .mreza{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
+@media(max-width:900px) and (orientation:portrait){#hero{top:0;height:66%}.uvod>div{display:grid}}
 @media(max-width:640px){
   .stubovi{grid-template-columns:repeat(2,minmax(0,1fr))}.stubovi .stub{aspect-ratio:9/16;--rez:44px}
   .ljudi,footer{grid-template-columns:minmax(0,1fr)}.usluge dl{columns:1}ol{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -146,7 +147,4 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   dialog[open]{grid-template-columns:minmax(0,1fr)}.traka>*{height:62dvh}.opis{padding-top:20px}#tekst{max-height:none}
 }
 
-/* rezervni objektiv, vidi se samo dok nema hero.mp4 */
-#objektiv g{animation:rasklopi 7s cubic-bezier(.6,0,.1,1) both alternate infinite}
-@keyframes rasklopi{0%,8%{transform:translateX(var(--od))}80%,100%{transform:none}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

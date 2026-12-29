@@ -1,8 +1,8 @@
 /* ── Podesi ovdje ─────────────────────────────────────────────── */
 const SAJT = {
   profil: 'focustuzla',   // rezerva; kad je Instagram povezan, ime se uzima s profila (i poslije promjene imena)
-  email: '',              // npr. 'info@tvojdomen.ba'  (prazno = ne prikazuje se)
-  telefon: '',            // npr. '+387 61 000 000'
+  email: 'basaltmedia.ba@gmail.com',
+  telefon: '060 303 7741',
 };
 /* Kolona dobija najnoviju objavu koja u opisu ima neki od ovih hashtagova. */
 const VIDEI = [
@@ -43,34 +43,24 @@ const linkovi = ime => {
   document.querySelectorAll('[data-dm]').forEach(a => a.href = `https://ig.me/m/${ime}`);
 };
 linkovi(SAJT.profil);
-if (SAJT.email) $('kontakti').append(el('a', { className: 'btn linija', href: 'mailto:' + SAJT.email, textContent: SAJT.email }));
-if (SAJT.telefon) $('kontakti').append(el('a', { className: 'btn linija', href: 'tel:' + SAJT.telefon.replace(/[^+\d]/g, ''), textContent: SAJT.telefon }));
+const veze = [
+  SAJT.telefon && ['tel:' + SAJT.telefon.replace(/\D/g, '').replace(/^0/, '+387'), SAJT.telefon],
+  SAJT.email && ['mailto:' + SAJT.email, SAJT.email],
+].filter(Boolean);
+for (const [href, textContent] of veze) {
+  $('kontakti').append(el('a', { className: 'btn linija', href, textContent }));
+  $('podnozje').append(el('a', { href, textContent }));
+}
 
-/* hero video; ako fajla nema, ostaje nacrtani objektiv */
+/* hero video: na telefonu uspravni kadar */
 const hero = $('hero'), pauza = $('pauza');
-const izvori = innerWidth < 700 ? ['media/hero-mobile.mp4', 'media/hero.mp4'] : ['media/hero.mp4'];
-const pusti = () => { const src = izvori.shift(); if (src) hero.src = src };
-hero.onerror = pusti;
-hero.onloadeddata = () => { hero.classList.add('ide'); $('objektiv').remove(); pauza.hidden = false; if (mirno) stanje(); else hero.play().catch(stanje) };
+const uspravno = matchMedia('(max-width:900px) and (orientation:portrait)').matches ? 'media/hero-mobile' : 'media/hero';
 const stanje = () => pauza.textContent = hero.paused ? 'Pusti video' : 'Pauziraj video';
 hero.onplay = hero.onpause = stanje;
 pauza.onclick = () => hero.paused ? hero.play() : hero.pause();
-pusti();
-
-/* nacrtani objektiv koji se rasklapa: [x, poluprečnik, dužina, vrsta] */
-{
-  const dijelovi = [[250, 150, 80, 'm'], [400, 175, 26, 'l'], [500, 150, 14, 's'], [600, 205, 120, 'm'], [800, 165, 16, 's'], [900, 215, 34, 'm'], [1010, 190, 18, 's'], [1120, 235, 130, 'm'], [1345, 205, 22, 's'], [1440, 245, 40, 'm']];
-  const y = 370; let h = `<defs><linearGradient id="m" x2="0" y2="1"><stop stop-color="#56565c"/><stop offset=".22" stop-color="#8c8b88"/><stop offset=".34" stop-color="#3a3a3e"/><stop offset="1" stop-color="#17171a"/></linearGradient><linearGradient id="l" x2="0" y2="1"><stop stop-color="#e5532d"/><stop offset=".25" stop-color="#ff8a5f"/><stop offset="1" stop-color="#6d2413"/></linearGradient><linearGradient id="s" x2="1" y2="1"><stop stop-color="#eeebe4" stop-opacity=".5"/><stop offset=".5" stop-color="#8f9aa3" stop-opacity=".16"/><stop offset="1" stop-color="#e5532d" stop-opacity=".3"/></linearGradient></defs>`;
-  dijelovi.forEach(([x, r, d, v], i) => {
-    const e = r * .3, tijelo = `M${x} ${y - r}h${d}a${e} ${r} 0 0 1 0 ${2 * r}h${-d}a${e} ${r} 0 0 1 0 ${-2 * r}z`;
-    h += `<g style="--od:${(820 - x) * .72}px"><path d="${tijelo}" fill="url(#${v})"/>`;
-    h += v === 's' ? `<ellipse cx="${x + d}" cy="${y}" rx="${e}" ry="${r}" fill="url(#s)" stroke="#eeebe4" stroke-opacity=".55" stroke-width="2"/>`
-      : `<ellipse cx="${x + d}" cy="${y}" rx="${e}" ry="${r}" fill="#252528" stroke="${v === 'l' ? '#ff8a5f' : '#77767a'}" stroke-width="2"/><ellipse cx="${x + d}" cy="${y}" rx="${e * .78}" ry="${r * .78}" fill="#111113"/>`;
-    if (v === 'm' && d > 60) for (let k = 12; k < d - 8; k += 9) h += `<path d="M${x + k} ${y - r}a${e} ${r} 0 0 1 0 ${2 * r}" fill="none" stroke="#0f0f11" stroke-width="3" opacity=".6"/>`;
-    h += '</g>';
-  });
-  $('objektiv').innerHTML = h;
-}
+hero.poster = uspravno + '.jpg';
+hero.oncanplay = () => { hero.oncanplay = null; pauza.hidden = false; if (mirno) stanje(); else hero.play().catch(stanje) };
+hero.src = uspravno + '.mp4';
 
 /* portreti: dok nema fotografije, stoji inicijal */
 document.querySelectorAll('.portret img').forEach(img => {
