@@ -111,7 +111,7 @@ export default {
     if (!pathname.startsWith('/api/')) return video(req, env);
     if (req.method !== 'GET') return json({ error: 'metoda' }, 405);
     try {
-      if (pathname === '/api/instagram') return json(javno(await feed(env)));
+      if (pathname === '/api/instagram') return env.IG_TOKEN ? json(javno(await feed(env))) : json({ username: '', posts: [] });
       const m = pathname.match(/^\/api\/media\/(\d+)(\/thumb)?$/);
       if (m) return await posalji(req, env, m[1], !!m[2]);
       return json({ error: 'nema' }, 404);

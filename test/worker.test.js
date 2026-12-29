@@ -56,11 +56,11 @@ test('hero video odgovara na Range', async () => {
   assert.deepEqual(await uzmi('bytes=50-'), [416, 'bytes */10', '']);
   assert.equal((await uzmi())[0], 200);
 });
-test('kad Instagram padne, ostaju stare objave; bez tokena je 503', async () => {
+test('kad Instagram padne, ostaju stare objave; bez tokena je prazno', async () => {
   const { env } = setup(); await worker.scheduled({}, env);
   setup({ fail: () => true });
   await assert.rejects(worker.scheduled({}, env));
   assert.equal((await get(env, '/api/instagram')).status, 200);
   const prazan = setup().env; delete prazan.IG_TOKEN;
-  assert.equal((await get(prazan, '/api/instagram')).status, 503);
+  assert.deepEqual((await (await get(prazan, '/api/instagram')).json()).posts, []);
 });

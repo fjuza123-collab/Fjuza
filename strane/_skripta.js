@@ -40,11 +40,17 @@ klijenti.onclick = () => klijenti.classList.toggle('stoji');
 
 /* navigacija */
 const nav = $('linkovi'), meni = $('meni');
-const otvori = da => { nav.classList.toggle('otvoren', da); meni.setAttribute('aria-expanded', da); vrh() };
-const vrh = () => $('nav').classList.toggle('puno', scrollY > 40 || nav.classList.contains('otvoren'));
+const otvori = da => {
+  nav.classList.toggle('otvoren', da); meni.setAttribute('aria-expanded', da);
+  meni.setAttribute('aria-label', da ? 'Zatvori meni' : 'Meni');
+  document.body.style.overflow = da ? 'hidden' : '';
+  for (const n of document.querySelectorAll('main,footer')) n.inert = da;
+};
+const vrh = () => $('nav').classList.toggle('puno', scrollY > 40);
 meni.onclick = () => otvori(!nav.classList.contains('otvoren'));
 nav.onclick = e => e.target.closest('a') && otvori(false);
-addEventListener('keydown', e => e.key === 'Escape' && otvori(false));
+addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('otvoren')) { otvori(false); meni.focus() } });
+matchMedia('(max-width:900px)').addEventListener('change', () => otvori(false));
 addEventListener('scroll', vrh, { passive: true }); vrh();
 
 /* linkovi i kontakt */
@@ -58,8 +64,9 @@ const veze = [
   SAJT.email && ['mailto:' + SAJT.email, SAJT.email],
 ].filter(Boolean);
 for (const [href, textContent] of veze) {
-  $('veliki')?.append(el('span', { textContent: href.startsWith('tel') ? 'Zovi' : 'Piši' }), el('a', { href, textContent }));
-  $('podnozje').append(el('a', { href, textContent }));
+  const tel = href.startsWith('tel');
+  $('veliki')?.append(el('a', { className: 'kart ' + (tel ? 'b1' : 'b3'), href }, el('span', { textContent: tel ? 'Zovi' : 'Piši' }), textContent));
+  for (const id of ['podnozje', 'brzo']) $(id).append(el('a', { href, textContent }));
 }
 
 /* hero video: na telefonu uspravni kadar */
@@ -69,16 +76,19 @@ const uspravno = matchMedia('(max-width:900px) and (orientation:portrait)').matc
 const stanje = () => pauza.textContent = hero.paused ? 'Pusti video' : 'Pauziraj video';
 hero.onplay = hero.onpause = stanje;
 pauza.onclick = () => { klijenti.classList.toggle('stoji', !hero.paused); hero.paused ? hero.play() : hero.pause() };
-hero.poster = uspravno + '.jpg';
-hero.oncanplay = () => { hero.oncanplay = null; pauza.hidden = false; if (mirno) stanje(); else hero.play().catch(stanje) };
-hero.src = uspravno + '.mp4';
+hero.oncanplay = () => { hero.oncanplay = null; pauza.hidden = false; hero.classList.add('ide'); if (mirno) stanje(); else hero.play().catch(stanje) };
+/* slika je odmah tu, a video se učitava tek kad je stranica gotova */
+const ucitaj = () => setTimeout(() => { if (!navigator.connection?.saveData) { hero.preload = 'auto'; hero.src = uspravno + '.mp4' } }, 300);
+document.readyState === 'complete' ? ucitaj() : addEventListener('load', ucitaj);
 }
 
-/* portreti: dok nema fotografije, stoji inicijal */
-document.querySelectorAll('.portret img').forEach(img => {
-  const nema = () => img.replaceWith(el('b', { textContent: img.alt[0], ariaHidden: 'true' }));
-  if (img.complete && !img.naturalWidth) nema(); else img.onerror = nema;
-});
+/* odsjaj na glavnim dugmadima i svjetlo koje prati miš po karticama */
+document.querySelectorAll('.btn:not(.linija)').forEach(b => b.append(el('span', { className: 'odsjaj' })));
+if (matchMedia('(hover:hover)').matches) document.addEventListener('pointermove', e => {
+  const k = e.target.closest?.('.kart'); if (!k) return;
+  const r = k.getBoundingClientRect();
+  k.style.setProperty('--x', e.clientX - r.left + 'px'); k.style.setProperty('--y', e.clientY - r.top + 'px');
+}, { passive: true });
 
 /* ── Instagram ─────────────────────────────────────────────── */
 const datum = iso => { const d = new Date(iso); return isNaN(d) ? '' : `${d.getDate()}. ${d.getMonth() + 1}. ${d.getFullYear()}.` };
@@ -110,9 +120,12 @@ function slika(o) {
   img.onerror = () => img.replaceWith(znak('znak'));
   return img;
 }
+/* dok nema objave: kadar iz naše reklame ili znak */
+let red = 0;
+const kadar = klasa => klasa === 'stub' ? el('img', { src: `media/kadar${red++ % 4 + 1}.webp`, alt: '', loading: 'lazy', width: 520, height: 924 }) : znak('znak');
 /* jedna kolona ili fotografija; bez objave vodi na profil */
 function polje(klasa, ime, o) {
-  if (!o) { const a = el('a', { className: klasa }, znak('znak'), el('span', { textContent: ime })); a.href = document.querySelector('[data-ig]').href; return a }
+  if (!o) { const a = el('a', { className: klasa + ' btn' }, kadar(klasa), el('span', { textContent: ime })); a.href = document.querySelector('[data-ig]').href; return a }
   const b = el('button', { className: klasa, type: 'button', ariaLabel: `${ime}: ${naziv(o)}` }, slika(o), el('span', { textContent: ime }));
   b.onclick = () => prikazi(o);
   if (o.type === 'VIDEO' && o.src && !mirno && matchMedia('(hover:hover)').matches) {

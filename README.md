@@ -7,7 +7,7 @@ Statičan sajt (`public/`) i mali Cloudflare Worker (`src/worker.js`) koji svaki
 Tekst stranica je u `strane/` (index, radovi, usluge, marketing, o-nama, kontakt), a zajednički meni i podnožje u `strane/_okvir.html`.
 `npm run gradi` ih složi u `public/`. Fajlove `public/*.html` ne mijenjaj ručno. Pri objavi se to radi samo.
 
-Fontovi: Boldonse (naslovi), Special Gothic (tekst), Special Gothic Expanded One (dugmad). Boje su na vrhu `public/site.css`.
+Fontovi: Special Gothic Expanded One (naslovi i dugmad), Special Gothic (tekst). Boje su na vrhu `strane/_stil.css`.
 
 ## 1. Slike, hero video i kontakt
 
@@ -16,7 +16,7 @@ Video pripremi ovako:
 
     ffmpeg -i render.mov -an -vf "scale=1920:-2,fps=25" -c:v libx264 -crf 24 -preset slow -pix_fmt yuv420p -movflags +faststart public/media/hero.mp4
 
-Email i telefon su na vrhu `public/site.js`. Prazno polje se ne prikazuje.
+Email i telefon su na vrhu `strane/_skripta.js`. Prazno polje se ne prikazuje.
 
 ## 2. Instagram token
 
@@ -63,7 +63,7 @@ Domen se dodaje na Cloudflareu: Worker > Settings > Domains & Routes.
 | Eventi (foto) | #vagfest #event #eventi |
 | Proizvodi | #proizvod #proizvodi #productphotography #sat #satovi |
 
-Lista se mijenja na vrhu `public/site.js`. Hajlajti i storije se ne povlače.
+Lista se mijenja na vrhu `strane/_skripta.js`. Hajlajti i storije se ne povlače.
 Ako Meta ne da video fajl (npr. zaštićena muzika), sajt prikaže sličicu i link na Instagram.
 Kad promijeniš korisničko ime na Instagramu, linkovi na sajtu se promijene sami.
 

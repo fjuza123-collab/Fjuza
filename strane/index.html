@@ -1,18 +1,19 @@
 <!-- {"naslov":"BASALT Media","opis":"Video, fotografija i marketing iz Tuzle. Promo videi, eventi, vođenje društvenih mreža, oglasi, dizajn i web stranice. Ranije FocusTuzla."} -->
 <section id="top">
-  <video id="hero" poster="media/hero.jpg" muted playsinline loop preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <picture><source media="(max-width:900px) and (orientation:portrait)" srcset="media/hero-mobile.webp"><img src="media/hero.webp" width="1280" height="720" alt="" fetchpriority="high"></picture>
+  <video id="hero" muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="vinjeta"></div>
   <div class="uvod">
-    <h1><span>Nastalo u vatri.</span> <span>Napravljeno da traje.</span></h1>
+    <h1><span>Nastalo u vatri.</span> <span>Napravljeno <span class="prelivo" style="display:inline-block">da traje.</span></span></h1>
     <div>
       <p>Mi smo BASALT Media iz Tuzle. Snimamo i fotografišemo evente, brendove i muziku, a firmama vodimo društvene mreže od plana do objave.</p>
       <p class="akcije"><a class="btn" href="kontakt.html">Rezerviši termin</a><a class="btn linija" href="radovi.html">Pogledaj radove</a></p>
     </div>
   </div>
-  <button id="pauza" hidden>Pauziraj video</button>
+  <button class="tiho" id="pauza" hidden>Pauziraj video</button>
 </section>
 
-<!-- s kim smo radili: traka, site.js dodaje kopiju da se vrti bez prekida -->
+<!-- s kim smo radili: traka, skripta dodaje kopiju da se vrti bez prekida -->
 <section class="radili" aria-labelledby="skim">
   <p id="skim">S kim smo dosad radili</p>
   <div id="klijenti"><div class="niz"><ul>
@@ -43,19 +44,19 @@
   <div class="stubovi" id="videi"></div>
 </section>
 
-<section class="ploca">
+<section>
   <div class="sir">
     <div class="glava"><h2>Šta radimo</h2><a class="vise" href="usluge.html">Sve usluge</a></div>
-    <nav class="redovi" aria-label="Usluge">
-      <a href="usluge.html#snimamo"><b>Snimamo</b><span>Promo, eventi, spotovi, vjenčanja, dron i fotografija.</span></a>
-      <a href="marketing.html"><b>Promovišemo</b><span>Društvene mreže, oglasi i kampanje, od plana do izvještaja.</span></a>
-      <a href="usluge.html#dizajniramo"><b>Dizajniramo</b><span>Objave, vizuelni identitet, štampa i web stranice.</span></a>
+    <nav class="tri" aria-label="Usluge">
+      <a class="kart b1" href="usluge.html#snimamo"><i aria-hidden="true">→</i><span><b>Snimamo</b><br>Promo, eventi, spotovi, vjenčanja, dron i fotografija.</span></a>
+      <a class="kart b2" href="marketing.html"><i aria-hidden="true">→</i><span><b>Promovišemo</b><br>Društvene mreže, oglasi i kampanje, od plana do izvještaja.</span></a>
+      <a class="kart b3" href="usluge.html#dizajniramo"><i aria-hidden="true">→</i><span><b>Dizajniramo</b><br>Objave, vizuelni identitet, štampa i web stranice.</span></a>
     </nav>
   </div>
 </section>
 
-<section id="poziv">
-  <div class="sir">
+<section class="sir">
+  <div class="poziv">
     <h2>Radimo nešto?</h2>
     <div><p>Pošalji nam datum i mjesto, ili čime se baviš. Javljamo se s cijenom i planom.</p>
     <p class="akcije"><a class="btn" href="kontakt.html">Kontakt</a><a class="btn linija" data-dm>Piši na Instagram</a></p></div>
