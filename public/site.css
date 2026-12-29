@@ -77,10 +77,22 @@ dd{color:#C9C6BF;margin:4px 0 20px;max-width:38ch}
 #mjesec{margin:clamp(44px,6vw,88px) 0 0}
 /* šest stubova koji rastu kroz mjesec */
 ol{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.8vw,12px);align-items:end}
-li{background:var(--bazalt);color:#D8D4CB;font-size:16px;line-height:1.4;padding:calc(56px + var(--i)*30px) clamp(12px,1.3vw,20px) 22px;min-height:calc(250px + var(--i)*30px);clip-path:polygon(0 34px,100% 0,100% 100%,0 100%)}
-li b{display:block;color:var(--so);font-weight:800;font-stretch:110%;font-size:clamp(15px,1.35vw,20px);line-height:1.1;margin-bottom:10px}
-li:nth-child(1){--i:0}li:nth-child(2){--i:1}li:nth-child(3){--i:2}li:nth-child(4){--i:3}li:nth-child(5){--i:4}li:nth-child(6){--i:5;background:var(--lava);color:var(--bazalt)}
-li:nth-child(6) b{color:var(--bazalt)}
+ol li{background:var(--bazalt);color:#D8D4CB;font-size:16px;line-height:1.4;padding:calc(56px + var(--i)*30px) clamp(12px,1.3vw,20px) 22px;min-height:calc(250px + var(--i)*30px);clip-path:polygon(0 34px,100% 0,100% 100%,0 100%)}
+ol li b{display:block;color:var(--so);font-weight:800;font-stretch:110%;font-size:clamp(15px,1.35vw,20px);line-height:1.1;margin-bottom:10px}
+ol li:nth-child(1){--i:0}ol li:nth-child(2){--i:1}ol li:nth-child(3){--i:2}ol li:nth-child(4){--i:3}ol li:nth-child(5){--i:4}ol li:nth-child(6){--i:5;background:var(--lava);color:var(--bazalt)}
+ol li:nth-child(6) b{color:var(--bazalt)}
+
+#klijenti .sir{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:36px clamp(32px,6vw,96px);align-items:center}
+#klijenti p{color:#C9C6BF;margin-top:18px}
+ul{list-style:none;margin:0;padding:0 0 7%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;max-width:680px;justify-self:end}
+ul li{grid-column:span 2;aspect-ratio:.866;margin-bottom:-28.87%;transform:scale(.95);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:#2C2C2F;color:#C9C6BF;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.3;padding:0 6px;transition:background .2s,color .2s}
+ul b{color:var(--so);font-weight:800;font-stretch:108%;font-size:clamp(15px,1.25vw,18px);line-height:1.12;transition:color .2s}
+ul li:nth-child(4n+2){background:var(--linija)}
+ul li:nth-child(5n+1){background:var(--so);color:var(--bazalt)}ul li:nth-child(5n+1) b{color:var(--bazalt)}
+ul li:hover{background:var(--lava);color:var(--bazalt)}ul li:hover b{color:var(--bazalt)}
+@media(min-width:641px){ul li:nth-child(5){grid-column:2/span 2}ul li:nth-child(8){grid-column:1/span 2}}
+@media(max-width:900px){#klijenti .sir{grid-template-columns:minmax(0,1fr)}ul{justify-self:center}}
+@media(max-width:640px){ul{grid-template-columns:repeat(6,minmax(0,1fr));max-width:400px;padding-bottom:10%}ul li{font-size:12px;padding:0}ul li:nth-child(5n+4){grid-column:2/span 2}ul li:nth-child(11){grid-column:3/span 2}ul b{font-size:clamp(12.5px,3.7vw,15px);font-stretch:100%}}
 
 #foto{background:var(--so);color:var(--bazalt)}
 .fotke{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:clamp(8px,1vw,14px)}
@@ -135,7 +147,7 @@ dialog[open]{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
   .js header nav.otvoren{display:flex}header nav a:not(.btn){font-size:22px;padding:10px 0}header nav .btn{margin-top:14px}
   #onama,.dva,#kontakt .sir{grid-template-columns:minmax(0,1fr)}
   .usluge{grid-template-columns:minmax(0,1fr)}.usluge dl{columns:2;column-gap:32px}.usluge dl dt{break-after:avoid}.usluge dl dd{break-before:avoid}
-  ol{grid-template-columns:repeat(3,minmax(0,1fr))}li{--i:0!important;min-height:210px}
+  ol{grid-template-columns:repeat(3,minmax(0,1fr))}ol li{--i:0!important;min-height:210px}
   .fotke{grid-template-columns:repeat(2,minmax(0,1fr))}.foto{height:auto;aspect-ratio:4/5}
   .mreza{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
