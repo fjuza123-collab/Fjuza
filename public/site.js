@@ -32,7 +32,7 @@ $('god').textContent = Math.max(2026, new Date().getFullYear());
 const klijenti = $('klijenti'), imena = klijenti.querySelector('ul');
 for (const li of imena.children) li.append(znak(''));
 const kopija = imena.cloneNode(true); kopija.setAttribute('aria-hidden', 'true');
-klijenti.append(kopija);
+imena.after(kopija);
 klijenti.onclick = () => klijenti.classList.toggle('stoji');
 
 /* navigacija */

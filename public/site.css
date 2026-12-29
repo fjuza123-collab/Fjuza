@@ -83,13 +83,16 @@ ol li:nth-child(1){--i:0}ol li:nth-child(2){--i:1}ol li:nth-child(3){--i:2}ol li
 ol li:nth-child(6) b{color:var(--bazalt)}
 
 /* traka s klijentima */
-#klijenti{display:flex;overflow:hidden;padding:clamp(20px,2.4vw,34px) 0;border-block:1px solid var(--linija);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-ul{flex:none;display:flex;align-items:center;list-style:none;margin:0;padding:0;animation:traka 60s linear infinite}
+.radili{padding:clamp(18px,2vw,28px) 0 clamp(20px,2.4vw,32px);border-block:1px solid var(--linija)}
+#skim{margin:0 0 12px;text-align:center;font:400 13px/1.4 Plex,monospace;color:#A8A6A0}
+#klijenti{display:flex;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+ul{flex:none;display:flex;align-items:center;list-style:none;margin:0;padding:0}
+.niz{flex:none;display:flex;animation:traka 80s linear infinite}
 ul li{display:flex;align-items:center;white-space:nowrap;font-weight:800;font-stretch:125%;text-transform:uppercase;letter-spacing:-.02em;font-size:clamp(24px,3.1vw,46px);line-height:1.2}
 ul svg{flex:none;width:.72em;height:.72em;margin:0 .75em}
-#klijenti:hover ul,.stoji ul{animation-play-state:paused}
-@keyframes traka{to{transform:translateX(-100%)}}
-@media(prefers-reduced-motion:reduce){ul{animation:none}#klijenti{overflow-x:auto}ul[aria-hidden]{display:none}}
+#klijenti:hover .niz,.stoji .niz{animation-play-state:paused}
+@keyframes traka{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.niz{animation:none}#klijenti{overflow-x:auto}ul[aria-hidden]{display:none}}
 
 #foto{background:var(--so);color:var(--bazalt)}
 .fotke{display:grid;grid-template-columns:1.25fr 1fr 1fr 1.25fr;gap:clamp(8px,1vw,14px)}
