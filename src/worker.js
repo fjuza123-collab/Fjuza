@@ -1,6 +1,8 @@
 /* BASALT Media: Cloudflare Worker.
    Svakih 15 minuta povuče objave s Instagrama u KV, a sajt ih čita odavde.
-   Token nikad ne ide u browser. Slike i video idu kroz /api/media, pa posjetilac ne komunicira s Metom. */
+   Token nikad ne ide u browser. Poruke i kalendar su u ured.js. Slike i video idu kroz /api/media, pa posjetilac ne komunicira s Metom. */
+export { Ured } from './ured.js';
+
 const POLJA = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}';
 const OBNOVI_TOKEN = 7 * 864e5;
 
@@ -109,6 +111,7 @@ export default {
   async fetch(req, env) {
     const { pathname } = new URL(req.url);
     if (!pathname.startsWith('/api/')) return video(req, env);
+    if (pathname === '/api/poruka' || /^\/api\/ured(\/|$)/.test(pathname)) return env.URED.get(env.URED.idFromName('basalt')).fetch(req);
     if (req.method !== 'GET') return json({ error: 'metoda' }, 405);
     try {
       if (pathname === '/api/instagram') return env.IG_TOKEN ? json(javno(await feed(env))) : json({ username: '', posts: [] });

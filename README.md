@@ -47,6 +47,13 @@ Iz terminala:
 
 Domen se dodaje na Cloudflareu: Worker > Settings > Domains & Routes.
 
+## Admin panel
+
+Adresa je `tvoj-domen/admin`. Tu stižu poruke iz obrasca, a kalendar je samo za tebe.
+Lozinku postavi jednom, na isti način kao Instagram token: tajna `ADMIN_LOZINKA` (Settings > Variables and Secrets, tip **Secret**), ili `npx wrangler secret put ADMIN_LOZINKA`.
+Neka ima bar 14 znakova. Ne ide u kod, u GitHub ni u poruke. Kad je promijeniš, svi uređaji se odjave.
+Baza za poruke i kalendar napravi se sama pri prvoj objavi.
+
 ## Kako objave dolaze na sajt
 
 - **Najnovije**: zadnjih 50 objava, automatski.

@@ -1,0 +1,15 @@
+<form class="obrazac" data-obrazac>
+  <fieldset><legend>Zbog čega pišeš?</legend>
+    <label><input type="radio" name="vrsta" value="pitanje" checked><span>Imam pitanje</span></label>
+    <label><input type="radio" name="vrsta" value="termin"><span>Želim termin</span></label>
+  </fieldset>
+  <label class="polje" data-datum hidden>Željeni datum, ako ga znaš<input type="date" name="datum"></label>
+  <div class="dva">
+    <label class="polje">Ime i prezime<input name="ime" required maxlength="100" autocomplete="name"></label>
+    <label class="polje">Telefon ili email<input name="kontakt" required maxlength="120" autocomplete="tel"></label>
+  </div>
+  <label class="polje">Poruka<textarea name="poruka" required maxlength="3000" rows="4" placeholder="Šta snimamo, gdje i kada? Ili čime se baviš?"></textarea></label>
+  <label class="zamka" aria-hidden="true">Ne popunjavaj<input name="web" tabindex="-1" autocomplete="off"></label>
+  <p class="sitno">Podatke koristimo samo da ti odgovorimo.</p>
+  <div class="slanje"><button>Pošalji poruku</button><p role="status"></p></div>
+</form>

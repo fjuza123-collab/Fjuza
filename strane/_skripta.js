@@ -69,17 +69,53 @@ for (const [href, textContent] of veze) {
   for (const id of ['podnozje', 'brzo']) $(id).append(el('a', { href, textContent }));
 }
 
-/* hero video: na telefonu uspravni kadar */
-const hero = $('hero'), pauza = $('pauza');
-if (hero) {
-const uspravno = matchMedia('(max-width:900px) and (orientation:portrait)').matches ? 'media/hero-mobile' : 'media/hero';
-const stanje = () => pauza.textContent = hero.paused ? 'Pusti video' : 'Pauziraj video';
-hero.onplay = hero.onpause = stanje;
-pauza.onclick = () => { klijenti.classList.toggle('stoji', !hero.paused); hero.paused ? hero.play() : hero.pause() };
-hero.oncanplay = () => { hero.oncanplay = null; pauza.hidden = false; hero.classList.add('ide'); if (mirno) stanje(); else hero.play().catch(stanje) };
-/* slika je odmah tu, a video se učitava tek kad je stranica gotova */
-const ucitaj = () => setTimeout(() => { if (!navigator.connection?.saveData) { hero.preload = 'auto'; hero.src = uspravno + '.mp4' } }, 300);
-document.readyState === 'complete' ? ucitaj() : addEventListener('load', ucitaj);
+/* obrazac: dugme otvara prozor, a na stranici Kontakt je obrazac već tu */
+const pisi = $('pisi');
+if (pisi) {
+  document.addEventListener('click', e => { if (e.target.closest('[data-poruka]')) { e.preventDefault(); pisi.showModal() } });
+  pisi.querySelector('.x').onclick = () => pisi.close();
+  let dolje; pisi.onpointerdown = e => dolje = e.target; pisi.onclick = e => { if (e.target === pisi && dolje === pisi) pisi.close() };
+}
+const o = document.querySelector('[data-obrazac]');
+if (o) {
+  const stanje = o.querySelector('[role=status]'), dugme = o.querySelector('button'), dat = o.querySelector('[data-datum]');
+  const danas = new Date(); danas.setMinutes(danas.getMinutes() - danas.getTimezoneOffset());
+  o.elements.datum.min = danas.toISOString().slice(0, 10);
+  (o.onchange = () => { dat.hidden = o.elements.vrsta.value !== 'termin' })();
+  o.onsubmit = async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(o)); if (d.vrsta !== 'termin') d.datum = '';
+    dugme.disabled = true; stanje.textContent = 'Šaljem…';
+    try {
+      const r = await fetch('/api/poruka', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(d) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.ok) throw new Error(r.status < 500 && r.status !== 404 && r.status !== 405 && j.error || '');
+      const hvala = el('div', { className: 'hvala', tabIndex: -1 }, el('h3', { textContent: 'Stiglo je. Hvala!' }), el('p', { textContent: `Javljamo ti se na ${d.kontakt}.` }));
+      o.replaceWith(hvala); hvala.focus();
+    } catch (x) {
+      stanje.textContent = x.message && !(x instanceof TypeError) ? x.message : `Poruka nije poslana. Probaj opet ili nas nazovi na ${SAJT.telefon}.`;
+      dugme.disabled = false;
+    }
+  };
+}
+
+/* hero video: uspravni kadar za telefon i tablet, položeni za ostalo. Slika je odmah tu,
+   a video dolazi kad je stranica gotova, miruje kad nije na ekranu i ne ide ako je uključena ušteda ili smanjeno kretanje */
+const hero = $('hero');
+if (hero && !mirno && !navigator.connection?.saveData) {
+  const uspravno = matchMedia('(max-width:1100px) and (orientation:portrait)');
+  let vidi = true;
+  const pusti = () => vidi && hero.src && hero.play().catch(() => {});
+  const ucitaj = () => { hero.classList.remove('ide'); hero.src = uspravno.matches ? 'media/hero-mobile.mp4' : 'media/hero.mp4'; pusti() };
+  hero.onplaying = () => hero.classList.add('ide');
+  const kreni = () => setTimeout(() => {
+    ucitaj();
+    uspravno.addEventListener('change', ucitaj);
+    new IntersectionObserver(([x]) => { vidi = x.isIntersecting; vidi ? pusti() : hero.pause() }).observe(hero);
+    /* iPhone u štednji baterije pušta video tek na dodir */
+    addEventListener('touchend', pusti, { once: true, passive: true });
+  }, 300);
+  document.readyState === 'complete' ? kreni() : addEventListener('load', kreni);
 }
 
 /* odsjaj na glavnim dugmadima i svjetlo koje prati miš po karticama */
@@ -109,7 +145,7 @@ function prikazi(o) {
 }
 const zatvori = () => prikaz.close();
 $('zatvori').onclick = zatvori;
-prikaz.onclick = e => e.target === prikaz && zatvori();
+prikaz.onclick = e => { if (e.target === prikaz) zatvori() };
 prikaz.onclose = () => $('traka').replaceChildren();
 const listaj = s => $('traka').scrollBy({ left: s * $('traka').clientWidth, behavior: mirno ? 'auto' : 'smooth' });
 $('listaj').onclick = e => e.target.dataset.k && listaj(+e.target.dataset.k);

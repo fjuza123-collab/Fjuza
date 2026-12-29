@@ -7,6 +7,9 @@
   "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/media/*"] },
   // bez "id": wrangler sam napravi KV pri prvom deployu
   "kv_namespaces": [{ "binding": "IG" }],
+  // poruke i kalendar; baza se napravi sama pri prvom deployu
+  "durable_objects": { "bindings": [{ "name": "URED", "class_name": "Ured" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Ured"] }],
   "triggers": { "crons": ["*/15 * * * *"] },
   "vars": { "IG_API": "https://graph.instagram.com" },
   "observability": { "enabled": true }
