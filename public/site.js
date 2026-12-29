@@ -28,6 +28,13 @@ const mirno = matchMedia('(prefers-reduced-motion:reduce)').matches;
 document.documentElement.classList.add('js');
 $('god').textContent = Math.max(2026, new Date().getFullYear());
 
+/* traka s klijentima: znak između imena i kopija za petlju */
+const klijenti = $('klijenti'), imena = klijenti.querySelector('ul');
+for (const li of imena.children) li.append(znak(''));
+const kopija = imena.cloneNode(true); kopija.setAttribute('aria-hidden', 'true');
+klijenti.append(kopija);
+klijenti.onclick = () => klijenti.classList.toggle('stoji');
+
 /* navigacija */
 const nav = $('linkovi'), meni = $('meni');
 const otvori = da => { nav.classList.toggle('otvoren', da); meni.setAttribute('aria-expanded', da); vrh() };
@@ -57,7 +64,7 @@ const hero = $('hero'), pauza = $('pauza');
 const uspravno = matchMedia('(max-width:900px) and (orientation:portrait)').matches ? 'media/hero-mobile' : 'media/hero';
 const stanje = () => pauza.textContent = hero.paused ? 'Pusti video' : 'Pauziraj video';
 hero.onplay = hero.onpause = stanje;
-pauza.onclick = () => hero.paused ? hero.play() : hero.pause();
+pauza.onclick = () => { klijenti.classList.toggle('stoji', !hero.paused); hero.paused ? hero.play() : hero.pause() };
 hero.poster = uspravno + '.jpg';
 hero.oncanplay = () => { hero.oncanplay = null; pauza.hidden = false; if (mirno) stanje(); else hero.play().catch(stanje) };
 hero.src = uspravno + '.mp4';

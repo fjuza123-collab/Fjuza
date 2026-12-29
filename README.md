@@ -15,15 +15,23 @@ Email i telefon su na vrhu `public/site.js`. Prazno polje se ne prikazuje.
 
 Treba ti **profesionalni** profil (Creator ili Business): Instagram > Postavke > Vrsta naloga.
 
-1. Na developers.facebook.com napravi nalog i aplikaciju, pa joj dodaj Instagram.
-2. U meniju aplikacije otvori **Instagram > API setup with Instagram business login**.
-3. Dodaj svoj Instagram nalog i klikni **Generate token** pored njega. Prijavi se i kopiraj token.
-4. Token daj samo Cloudflareu (korak 3 ispod). Ne ide u kod, u GitHub ni u poruke.
+1. Na developers.facebook.com napravi nalog i aplikaciju, pa joj dodaj Instagram (Instagram API).
+2. U meniju aplikacije otvori **Instagram > API setup with Instagram login**.
+3. U dijelu **Generate access tokens** klikni **Add account** i dodaj svoj profil kao Instagram Tester.
+4. Na instagram.com (u browseru) otvori **Postavke > Website permissions > Tester Invites** i prihvati poziv.
+5. Vrati se u aplikaciju, klikni **Generate token**, prijavi se i kopiraj token. Prikaže se samo jednom.
+6. Token daj samo Cloudflareu (korak 3 ispod). Ne ide u kod, u GitHub ni u poruke.
 
+Za vlastiti profil je dovoljan Standard Access, pa App Review obično ne treba.
 Nazivi u Metinom meniju se povremeno mijenjaju. Token traje 60 dana, a Worker ga sam produžava svake sedmice.
 Ako ikad prestane raditi, napravi novi i ponovi `secret put`.
 
 ## 3. Objava (Cloudflare)
+
+Bez terminala: dash.cloudflare.com > **Workers & Pages** > Create > GitHub > ovaj repo. Ime mora ostati `basalt-media`.
+Zatim Worker > **Settings > Variables and Secrets** > Add > tip **Secret**, ime `IG_TOKEN`, vrijednost je token.
+
+Iz terminala:
 
     npm install
     npx wrangler login
