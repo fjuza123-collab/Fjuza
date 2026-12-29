@@ -20,10 +20,10 @@ Email i telefon su na vrhu `strane/_skripta.js`. Prazno polje se ne prikazuje.
 
 ## 2. Instagram token
 
-Treba ti **profesionalni** profil (Creator ili Business): Instagram > Postavke > Vrsta naloga.
+Treba ti **profesionalni** profil (Creator ili Business): Instagram > Postavke > Vrsta naloga. Profil mora biti javan.
 
 1. Na developers.facebook.com napravi nalog i aplikaciju, pa joj dodaj Instagram (Instagram API).
-2. U meniju aplikacije otvori **Instagram > API setup with Instagram login**.
+2. U meniju aplikacije otvori **Instagram > API setup with Instagram business login** (nekad piše samo *Instagram login*).
 3. U dijelu **Generate access tokens** klikni **Add account** i dodaj svoj profil kao Instagram Tester.
 4. Na instagram.com (u browseru) otvori **Postavke > Website permissions > Tester Invites** i prihvati poziv.
 5. Vrati se u aplikaciju, klikni **Generate token**, prijavi se i kopiraj token. Prikaže se samo jednom.
