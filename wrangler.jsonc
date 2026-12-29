@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "basalt-media",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-10-01",
+  "assets": { "directory": "public", "binding": "ASSETS", "run_worker_first": ["/api/*", "/media/*"] },
+  // bez "id": wrangler sam napravi KV pri prvom deployu
+  "kv_namespaces": [{ "binding": "IG" }],
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "vars": { "IG_API": "https://graph.instagram.com" },
+  "observability": { "enabled": true }
+}
