@@ -62,7 +62,7 @@ Baza za poruke i kalendar napravi se sama pri prvoj objavi.
 | Kolona | Hashtagovi |
 |---|---|
 | Promo video | #promovideo #promo #marketing #reklama |
-| VAG Fest i eventi | #vagfest #event #eventi #aftermovie |
+| Eventi | #vagfest #event #eventi #aftermovie |
 | Iz zraka | #dron #drone #dji #izzraka |
 | Muzički spotovi | #muzickispot #spot #musicvideo |
 | Automobili | #carphotography #auta #automobili #cars |

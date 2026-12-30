@@ -8,7 +8,7 @@ const SAJT = {
    Dok takve nema, stoji objava iz trećeg polja: to je oznaka iz linka, instagram.com/p/OZNAKA/. */
 const VIDEI = [
   ['Promo video', ['promovideo', 'promo', 'marketing', 'reklama'], 'DeE968dqmnJ'],
-  ['VAG Fest i eventi', ['vagfest', 'event', 'eventi', 'aftermovie'], 'DcGaDOqq4SS'],
+  ['Eventi', ['vagfest', 'event', 'eventi', 'aftermovie'], 'DcGaDOqq4SS'],
   ['Iz zraka', ['dron', 'drone', 'dji', 'izzraka'], 'DhGEsVjIgB-'],
   ['Muzički spotovi', ['muzickispot', 'spot', 'musicvideo'], 'DgiL9TRMJgf'],
 ];
