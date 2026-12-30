@@ -3,7 +3,7 @@
 @font-face{font-family:Gotik;src:url(fonts/special-gothic-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0100-02FF,U+1E00-1EFF,U+20A0-20CF}
 @font-face{font-family:Gotik;src:url(fonts/special-gothic-latin-wght-normal.woff2) format("woff2");font-weight:400 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F,U+2122}
 /* Bijela podloga, tamna tinta i boje s premaza na staklu objektiva: jantar, lava, pink, ljubičasta, tirkiz */
-:root{--podloga:#FFFFFF;--tinta:#14111B;--staklo:#F5F3F8;--tekst:#4B4557;--sivo:#6B6479;--rub:#E2DEE9;
+:root{--podloga:#FFFFFF;--tinta:#14111B;--staklo:#F5F4F2;--tekst:#4B4557;--sivo:#6B6479;--rub:#E3E0DC;
 --glavna:#17171A;--istak:#C8401A;--noc:#17171A;--c1:#D8D3CD;--c2:#E7E2DC;--c3:#C3BEB9;--c4:#EFEBE6;--c5:#F2B095;
 --sjaj:linear-gradient(100deg,var(--glavna),var(--istak));
 --srce:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 21C-3 11 1 1 7 1c2.5 0 4 1.5 5 3 1-1.5 2.500-3 5-3 6 0 10 10-5 20z'/%3E%3C/svg%3E");
