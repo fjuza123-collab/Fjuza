@@ -47,6 +47,18 @@ Iz terminala:
 
 Domen se dodaje na Cloudflareu: Worker > Settings > Domains & Routes.
 
+## Objava na običnom hostingu (Leftor, cPanel)
+
+Ista stranica radi i bez Cloudflarea: `leftor/` je isti server u PHP-u (7.2+, dodaci `pdo_sqlite` i `curl`).
+
+1. `npm run leftor` složi sve u `leftor-gotovo/` i ispiše **šifru za postavljanje**. Sadržaj ide u `public_html` (i skriveni `.htaccess`).
+2. Kad domena i SSL rade, otvori `/postavke`, upiši tu šifru, novu lozinku za `/admin` i Instagram token. Šifra poslije toga ne vrijedi.
+3. Lozinka i token se kasnije mijenjaju na istoj adresi, uz trenutnu lozinku.
+
+Baza je u folderu `basalt-podaci` pored `public_html`, pa je nova objava ne dira. Ne briši ga: tu su poruke, kalendar i token.
+Zaboravljena lozinka: u `basalt-podaci` napravi prazan fajl `reset.txt`, pa `/postavke` opet traži šifru za postavljanje iz zadnjeg paketa.
+Objave se osvježavaju same kad neko otvori sajt, najviše jednom u 15 minuta. Slike i video se čuvaju u `media/ig`.
+
 ## Admin panel
 
 Adresa je `tvoj-domen/admin`. Tu stižu poruke iz obrasca, a kalendar je samo za tebe.

@@ -6,6 +6,7 @@
     "gradi": "node gradi.mjs",
     "dev": "wrangler dev --test-scheduled",
     "deploy": "wrangler deploy",
+    "leftor": "node spakuj-leftor.mjs",
     "test": "node --test test/*.test.js"
   },
   "devDependencies": {
