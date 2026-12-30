@@ -104,7 +104,7 @@ if (o) {
    a video dolazi kad je stranica gotova, miruje kad nije na ekranu i ne ide ako je uključena ušteda ili smanjeno kretanje */
 const hero = $('hero');
 if (hero && !mirno && !navigator.connection?.saveData) {
-  const uspravno = matchMedia('(max-width:640px)');
+  const uspravno = matchMedia('(max-width:1100px) and (orientation:portrait)');
   let vidi = true;
   const pusti = () => vidi && hero.src && hero.play().catch(() => {});
   const ucitaj = () => { hero.classList.remove('ide'); hero.src = uspravno.matches ? 'media/hero-mobile.mp4' : 'media/hero.mp4'; pusti() };

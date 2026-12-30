@@ -7,7 +7,7 @@ Statičan sajt (`public/`) i mali Cloudflare Worker (`src/worker.js`) koji svaki
 Tekst stranica je u `strane/` (index, radovi, usluge, marketing, o-nama, kontakt), a zajednički meni i podnožje u `strane/_okvir.html`.
 `npm run gradi` ih složi u `public/`. Fajlove `public/*.html` ne mijenjaj ručno. Pri objavi se to radi samo.
 
-Fontovi: Special Gothic Expanded One (naslovi i dugmad), Special Gothic (tekst). Boje su na vrhu `strane/_stil.css`.
+Fontovi: Special Gothic Expanded One (naslovi i dugmad), Special Gothic (tekst). Boje su na vrhu `strane/_stil.css`: `--glavna` je dugme, `--istak` naglasak, `--noc` footer, a `--c1` do `--c5` blage nijanse. Admin panel ima svoje, tamne.
 
 ## 1. Slike, hero video i kontakt
 
