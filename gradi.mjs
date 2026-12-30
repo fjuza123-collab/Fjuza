@@ -9,7 +9,9 @@ for (const f of readdirSync('strane').filter(f => !f.startsWith('_') && f.endsWi
   const s = readFileSync(`strane/${f}`, 'utf8'), kraj = s.indexOf('-->');
   // slika osobe koje još nema: inicijal
   const sadrzaj = s.slice(kraj + 4).replace(/<img src="(media\/\w+\.webp)"[^>]*alt="(.)[^>]*loading="lazy">/g, (t, put, slovo) => existsSync('public/' + put) ? t : `<b aria-hidden="true">${slovo}</b>`);
-  const p = { ...JSON.parse(s.slice(4, kraj)), id: f.slice(0, -5), sadrzaj: sadrzaj.replace('{{obrazac}}', obrazac), prozor: sadrzaj.includes('{{obrazac}}') ? '' : PROZOR, stil, skripta };
+  // hero slika ide prva, prije fontova i stila
+  const prednost = f === 'index.html' ? '<link rel="preload" as="image" href="media/hero-mobile.webp" media="(max-width:1100px) and (orientation:portrait)" fetchpriority="high">\n<link rel="preload" as="image" href="media/hero.webp" media="not all and (max-width:1100px) and (orientation:portrait)" fetchpriority="high">\n' : '';
+  const p = { prednost, ...JSON.parse(s.slice(4, kraj)), id: f.slice(0, -5), sadrzaj: sadrzaj.replace('{{obrazac}}', obrazac), prozor: sadrzaj.includes('{{obrazac}}') ? '' : PROZOR, stil, skripta };
   writeFileSync(`public/${f}`, okvir.replace(/\{\{(\w+)\}\}/g, (_, k) => p[k]).replaceAll(`href="${f}"`, `href="${f}" aria-current="page"`));
 }
 // admin panel ima svoj izgled, a slova i boje dijeli sa sajtom

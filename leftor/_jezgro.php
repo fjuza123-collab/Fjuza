@@ -136,6 +136,22 @@ function preuzmi($id, $thumb, $url, $vrijeme = 60) {
   if (!@rename($tmp, KORIJEN . $p)) { @unlink($tmp); return null; }
   return $p;
 }
+/* Fotografije s Instagrama znaju imati i 4096 px: za pločice pravimo manju (-m), a u otvorenoj objavi ostaje original. */
+function manja($id) { return ctype_digit((string) $id) && is_file(KORIJEN . "/media/ig/$id-m.jpg") ? "/media/ig/$id-m.jpg" : null; }
+function smanji($id, $p) {
+  if (!function_exists('imagecreatefromstring') || manja($id) || !($v = @getimagesize(KORIJEN . $p)) || $v[0] <= 900) return;
+  $ima = trim((string) ini_get('memory_limit')); @ini_set('memory_limit', '384M');
+  $l = trim((string) ini_get('memory_limit')); $b = (int) $l * (stripos($l, 'g') ? 1073741824 : (stripos($l, 'm') ? 1048576 : (stripos($l, 'k') ? 1024 : 1)));
+  if ($b <= 0 || $v[0] * $v[1] * 5 + 20971520 < $b - memory_get_usage()) {
+    $s = @imagecreatefromstring(file_get_contents(KORIJEN . $p));
+    if ($s && ($n = imagescale($s, 720, -1, IMG_BICUBIC))) {
+      $tmp = tempnam(PODACI, 'dl');
+      if (imagejpeg($n, $tmp, 80)) { chmod($tmp, 0644); if (!@rename($tmp, KORIJEN . "/media/ig/$id-m.jpg")) @unlink($tmp); } else @unlink($tmp);
+    }
+    unset($s, $n);
+  }
+  @ini_set('memory_limit', $ima);
+}
 /* $video: i video fajlovi, a ne samo slike. Vraća true ako je sve skinuto. */
 function skini($f, $video, $rok) {
   $kraj = time() + $rok; $preskoci = json_decode(uzmi('preskoci') ?: '[]', true); $sve = true;
@@ -145,9 +161,11 @@ function skini($f, $video, $rok) {
       list($thumb, $url) = $x;
       if (!$url) continue;
       $k = $m['id'] . ($thumb ? '-t' : '');
-      if (fajl($m['id'], $thumb) || ($preskoci[$k] ?? 0) >= 3) continue;
+      if ($ima = fajl($m['id'], $thumb)) { if (!$jeVideo) smanji($m['id'], $ima); continue; }
+      if (($preskoci[$k] ?? 0) >= 3) continue;
       if (time() >= $kraj) { $sve = false; break 2; }
-      if (!preuzmi($m['id'], $thumb, $url, $kraj - time() + 5)) { $preskoci[$k] = ($preskoci[$k] ?? 0) + 1; stavi('preskoci', json_encode($preskoci)); }
+      if ($p = preuzmi($m['id'], $thumb, $url, $kraj - time() + 5)) { if (!$jeVideo) smanji($m['id'], $p); }
+      else { $preskoci[$k] = ($preskoci[$k] ?? 0) + 1; stavi('preskoci', json_encode($preskoci)); }
     }
   }
   return $sve;
@@ -156,7 +174,7 @@ function skini($f, $video, $rok) {
 function pocisti($f) {
   $ima = array_flip(array_map('strval', array_column(svi($f), 'id')));
   if (!$ima) return;
-  foreach (glob(KORIJEN . '/media/ig/*') ?: [] as $p) if (preg_match('~/(\d+)(-t)?\.(jpg|webp|png|mp4)$~', $p, $m) && !isset($ima[$m[1]])) @unlink($p);
+  foreach (glob(KORIJEN . '/media/ig/*') ?: [] as $p) if (preg_match('~/(\d+)(-t|-m)?\.(jpg|webp|png|mp4)$~', $p, $m) && !isset($ima[$m[1]])) @unlink($p);
   foreach (glob(PODACI . '/dl*') ?: [] as $p) if (filemtime($p) < time() - 3600) @unlink($p);
 }
 
@@ -165,7 +183,7 @@ function medij($m) {
   $v = ($m['media_type'] ?? '') === 'VIDEO'; $id = $m['id'];
   $a = function ($thumb) use ($id) { return fajl($id, $thumb) ?: "/api/media/$id" . ($thumb ? '/thumb' : ''); };
   $src = !empty($m['media_url']) ? $a(false) : null;
-  return ['id' => $id, 'type' => $m['media_type'] ?? '', 'src' => $src, 'thumb' => $v ? (!empty($m['thumbnail_url']) ? $a(true) : null) : $src];
+  return ['id' => $id, 'type' => $m['media_type'] ?? '', 'src' => $src, 'thumb' => $v ? (!empty($m['thumbnail_url']) ? $a(true) : null) : ($src ? (manja($id) ?: $src) : null)];
 }
 function javno($f) {
   $posts = [];

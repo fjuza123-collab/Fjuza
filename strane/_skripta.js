@@ -101,7 +101,7 @@ if (o) {
 }
 
 /* hero video: uspravni kadar za telefon i tablet, položeni za ostalo. Slika je odmah tu,
-   a video dolazi kad je stranica gotova, miruje kad nije na ekranu i ne ide ako je uključena ušteda ili smanjeno kretanje */
+   a video se učitava čim ona stigne, miruje kad nije na ekranu i ne ide ako je uključena ušteda ili smanjeno kretanje */
 const hero = $('hero');
 if (hero && !mirno && !navigator.connection?.saveData) {
   const uspravno = matchMedia('(max-width:1100px) and (orientation:portrait)');
@@ -109,14 +109,15 @@ if (hero && !mirno && !navigator.connection?.saveData) {
   const pusti = () => vidi && hero.src && hero.play().catch(() => {});
   const ucitaj = () => { hero.classList.remove('ide'); hero.src = uspravno.matches ? 'media/hero-mobile.mp4' : 'media/hero.mp4'; pusti() };
   hero.onplaying = () => hero.classList.add('ide');
-  const kreni = () => setTimeout(() => {
+  const kreni = () => {
     ucitaj();
     uspravno.addEventListener('change', ucitaj);
     new IntersectionObserver(([x]) => { vidi = x.isIntersecting; vidi ? pusti() : hero.pause() }).observe(hero);
     /* iPhone u štednji baterije pušta video tek na dodir */
     addEventListener('touchend', pusti, { once: true, passive: true });
-  }, 300);
-  document.readyState === 'complete' ? kreni() : addEventListener('load', kreni);
+  };
+  const s = document.querySelector('.okvir img');
+  if (s.complete) kreni(); else s.onload = s.onerror = () => { s.onload = s.onerror = null; kreni() };
 }
 
 /* zid objava na vrhu: prvo boje, a slike s Instagrama ulaze preko njih.
@@ -141,12 +142,21 @@ if (!mirno && 'IntersectionObserver' in window) {
       if (!x.isIntersecting && !iznad) continue;
       io.unobserve(e);
       if (iznad) { e.classList.remove('ulaz'); continue }
-      e.style.setProperty('--cek', red++ * .08 + 's'); e.classList.add('tu');
+      e.style.setProperty('--cek', red++ * .06 + 's'); e.classList.add('tu');
       setTimeout(() => { e.classList.remove('ulaz', 'tu'); e.style.removeProperty('--cek') }, 1000 + red * 80);
     }
-  }, { rootMargin: '0px 0px -7% 0px' });
+  }, { rootMargin: '0px 0px 6% 0px' });
   for (const e of document.querySelectorAll('.glava,.par>*,.stubovi,.fotke,.tri>*,.grupa>div,.put>*,.film,.redovi>*,.plohe>*,.bento>*,.ljudi>*,.poziv'))
     if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('ulaz'); io.observe(e) }
+}
+
+/* animacije rade samo u dijelu koji se vidi */
+if (!mirno && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(l => l.forEach(x => x.target.classList.toggle('mir', !x.isIntersecting)), { rootMargin: '80px 0px' });
+  document.querySelectorAll('main>*,footer').forEach(e => io.observe(e));
+  /* crteži na karticama zastanu dok prst vuče stranicu */
+  let t = 0; const html = document.documentElement;
+  if (document.querySelector('.scena')) addEventListener('scroll', () => { if (!t) html.classList.add('skrola'); clearTimeout(t); t = setTimeout(() => { t = 0; html.classList.remove('skrola') }, 160) }, { passive: true });
 }
 
 /* odsjaj na glavnim dugmadima i svjetlo koje prati miš po karticama */
@@ -168,7 +178,7 @@ function prikazi(o) {
   const dijelovi = o.children?.length ? o.children : [o];
   $('traka').replaceChildren(...dijelovi.map(d => d.type === 'VIDEO' && d.src
     ? el('video', { src: d.src, poster: d.thumb || '', controls: true, playsInline: true, loop: true, preload: 'metadata' })
-    : el('img', { src: d.thumb || d.src || '', alt: naziv(o) })));
+    : el('img', { src: d.src || d.thumb || '', alt: naziv(o) })));
   $('listaj').hidden = dijelovi.length < 2;
   $('tekst').textContent = o.caption || '';
   $('original').href = o.permalink;
@@ -195,7 +205,7 @@ function slika(o) {
 }
 /* dok nema objave: kadar iz naše reklame ili znak */
 let red = 0;
-const kadar = klasa => klasa === 'stub' ? el('img', { src: `media/kadar${red++ % 4 + 1}.webp`, alt: '', loading: 'lazy', width: 520, height: 924 }) : znak('znak');
+const kadar = klasa => klasa === 'stub' ? el('img', { src: `media/kadar${red++ % 4 + 1}.webp`, alt: '', decoding: 'async', width: 520, height: 924 }) : znak('znak');
 /* jedna kolona ili fotografija; bez objave vodi na profil */
 function polje(klasa, ime, o) {
   if (!o) { const a = el('a', { className: klasa + ' btn' }, kadar(klasa), el('span', { textContent: ime })); a.href = document.querySelector('[data-ig]').href; return a }

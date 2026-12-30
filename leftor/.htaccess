@@ -18,7 +18,7 @@ RewriteCond %{HTTP_HOST} ^www\.basaltmedia\.ba$ [NC]
 RewriteRule ^ https://basaltmedia.ba%{REQUEST_URI} [R=302,L]
 # dijelovi koda se ne otvaraju direktno
 RewriteRule ^_.*\.php$ - [F]
-RewriteRule ^\.ht - [F]
+RewriteRule ^(\.ht|php\.ini|\.user\.ini|error_log) - [F]
 RewriteRule ^media/ig/.*\.php$ - [F]
 RewriteRule ^api/ api.php [L]
 RewriteRule ^postavke/?$ postavke.php [L]
