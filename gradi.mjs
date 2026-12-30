@@ -19,10 +19,10 @@ const MJESTA = [{ '@type': 'City', name: 'Tuzla' }, { '@type': 'Country', name: 
 const osoba = (name, jobTitle, ig, slika) => ({ '@type': 'Person', name, jobTitle, image: `${ADRESA}/media/${slika}.webp`, sameAs: [`https://www.instagram.com/${ig}/`] });
 const FIRMA = {
   '@type': 'ProfessionalService', '@id': `${ADRESA}/#basalt`, name: 'BASALT Media', alternateName: ['Basalt Media Tuzla', 'FocusTuzla', 'Focus Tuzla', 'Fokus Tuzla'], url: `${ADRESA}/`,
-  description: 'BASALT Media, ranije FocusTuzla, je tim iz Tuzle za video, fotografiju i marketing: promo video, eventi, vjenčanja, muzički spotovi, snimanje dronom, vođenje društvenih mreža, oglasi, dizajn i web stranice.',
+  description: 'BASALT Media, ranije FocusTuzla, je tim iz Tuzle za video, fotografiju i marketing: promo video, eventi, vjenčanja, muzički spotovi, snimanje dronom, dizajn, web stranice i marketing paketi za firme (ideje, videi, fotografije i dizajn objava).',
   logo: `${ADRESA}/ikona-512.png`, image: `${ADRESA}/dijeli.jpg`, telephone: TELEFON, email: EMAIL, address: { '@type': 'PostalAddress', addressLocality: 'Tuzla', addressCountry: 'BA' }, areaServed: MJESTA, sameAs: [INSTAGRAM],
   member: [osoba('Fariz Alihodžić', 'Videograf, montaža, marketing i dizajn', 'fjuzaaa', 'fariz'), osoba('Daris Saletović', 'Fotograf', 'saletovic_daris', 'daris')],
-  knowsAbout: ['promo video', 'snimanje vjenčanja', 'snimanje evenata', 'muzički spotovi', 'snimanje dronom', 'fotografija', 'vođenje društvenih mreža', 'Meta i TikTok oglasi', 'grafički dizajn', 'izrada web stranica'],
+  knowsAbout: ['promo video', 'snimanje vjenčanja', 'snimanje evenata', 'muzički spotovi', 'snimanje dronom', 'fotografija', 'marketing paketi za firme', 'sadržaj za društvene mreže', 'grafički dizajn', 'izrada web stranica'],
 };
 function podaci(p) {
   const g = [FIRMA, { '@type': 'WebSite', '@id': `${ADRESA}/#sajt`, url: `${ADRESA}/`, name: 'BASALT Media', alternateName: ['Basalt Media', 'FocusTuzla'], inLanguage: 'bs', publisher: { '@id': FIRMA['@id'] } },
