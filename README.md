@@ -61,6 +61,12 @@ Baza je u folderu `basalt-podaci` pored `public_html`, pa je nova objava ne dira
 Zaboravljena lozinka: u `basalt-podaci` napravi prazan fajl `reset.txt`, pa `/postavke` opet traži šifru za postavljanje iz zadnjeg paketa.
 Objave se osvježavaju same kad neko otvori sajt, najviše jednom u 15 minuta. Slike i video se čuvaju u `media/ig`.
 
+## Google i AI
+
+Naslov i opis za Google su u prvom redu svake stranice u `strane/`. `node gradi.mjs` od toga sam pravi opis firme (JSON-LD), `sitemap.xml`, `robots.txt` i `llms.txt`.
+Stranice s poljem `usluga` (npr. `snimanje-vjencanja-tuzla.html`) ciljaju jednu pretragu. Podaci o timu i staro ime FocusTuzla su na vrhu `gradi.mjs`.
+Oznaka za Google Search Console ide u `strane/_potvrda.html`, a Bing i ostali čitaju IndexNow ključ iz `public/`.
+
 ## Admin panel
 
 Adresa je `tvoj-domen/admin`. Tu stižu poruke iz obrasca, a kalendar je samo za tebe.
