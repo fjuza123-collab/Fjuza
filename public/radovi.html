@@ -196,7 +196,8 @@ document.readyState === 'complete' ? kreni() : addEventListener('load', kreni);
 }
 const zid = document.querySelector('[data-zid]');
 const puniZid = objave => {
-const n = +zid.dataset.zid, slike = objave.map(x => x.thumb).slice(0, 12), po = n > 1 ? 4 : 5;
+const n = +zid.dataset.zid, videi = objave.filter(x => x.type === 'VIDEO'),
+slike = (videi.length > 4 ? videi : objave).map(x => x.thumb).slice(0, 10), po = n > 1 ? 4 : 5;
 zid.replaceChildren(...Array.from({ length: n }, (_, s) => {
 const red = Array.from({ length: po }, (_, i) => { const p = el('i', { className: 'b' + ((s * 2 + i) % 5 + 1) }); const src = slike[(s * po + i) % slike.length]; if (src) p.append(el('img', { src, alt: '', decoding: 'async' })); return p });
 return el('div', {}, ...red, ...red.map(x => x.cloneNode(true)));
