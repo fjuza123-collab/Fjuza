@@ -9,7 +9,7 @@ const SAJT = {
 const VIDEI = [
   ['Promo video', ['promovideo', 'promo', 'marketing', 'reklama'], 'DeE968dqmnJ'],
   ['VAG Fest i eventi', ['vagfest', 'event', 'eventi', 'aftermovie'], 'DcGaDOqq4SS'],
-  ['Iz zraka', ['dron', 'drone', 'dji', 'izzraka'], 'DhfZlzPRywl'],
+  ['Iz zraka', ['dron', 'drone', 'dji', 'izzraka'], 'DhGEsVjIgB-'],
   ['Muzički spotovi', ['muzickispot', 'spot', 'musicvideo'], 'DgiL9TRMJgf'],
 ];
 const FOTKE = [
