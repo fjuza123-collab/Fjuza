@@ -36,7 +36,7 @@ function kolacic($v, $s) {
 function sesija($s) { return hash('sha256', $s . ' ' . uzmi('lozinka')); }
 
 function instagram() {
-  if (!uzmi('token')) return odgovor(['username' => '', 'posts' => []], 200, 'public, max-age=60');
+  if (!uzmi('token') && !REZERVA) return odgovor(['username' => '', 'posts' => []], 200, 'public, max-age=60');
   $f = feed(); $starost = $f ? sad() - $f['kad'] : PHP_INT_MAX;
   $smije = sad() - (int) uzmi('zadnji_pokusaj') > 60000;
   $kasnije = function_exists('fastcgi_finish_request') || function_exists('litespeed_finish_request');

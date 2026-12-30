@@ -37,7 +37,7 @@ before(async () => {
   sifra = execFileSync('node', ['spakuj-leftor.mjs', join(dir, 'www')]).toString().trim().split(' ').at(-1);
   writeFileSync(join(dir, 'ruter.php'), `<?php $p = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 if (strpos($p, '/api/') === 0) { require '${dir}/www/api.php'; return; } if ($p === '/postavke') { require '${dir}/www/postavke.php'; return; } return false;`);
-  php = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', join(dir, 'www'), join(dir, 'ruter.php')], { env: { ...process.env, BASALT_IG_API: `http://127.0.0.1:${IG_PORT}`, PHP_CLI_SERVER_WORKERS: '4' }, stdio: 'ignore', detached: true });
+  php = spawn('php', ['-S', `127.0.0.1:${PORT}`, '-t', join(dir, 'www'), join(dir, 'ruter.php')], { env: { ...process.env, BASALT_IG_API: `http://127.0.0.1:${IG_PORT}`, BASALT_REZERVA: '', PHP_CLI_SERVER_WORKERS: '4' }, stdio: 'ignore', detached: true });
   for (let i = 0; i < 50; i++) try { await fetch(URLB); break } catch { await new Promise(r => setTimeout(r, 100)) }
 });
 after(() => { ig?.close(); ig?.closeAllConnections(); if (php) try { process.kill(-php.pid) } catch {} if (dir) rmSync(dir, { recursive: true, force: true }) });
@@ -126,4 +126,20 @@ test('token se produžava nakon 7 dana, a stari feed se osvježi', { skip: o.ski
   await z('/api/instagram'); assert.equal(v('token'), 'produzen');
   assert.equal(zahtjevi.filter(u => u.pathname === '/me/media').at(-1).searchParams.get('access_token'), 'produzen');
   assert.ok(!readFileSync(join(dir, 'www/api.php'), 'utf8').includes('produzen'));
+});
+test('bez tokena objave dolaze s Cloudflare verzije', { skip: o.skip || vani && 'samo lokalno' }, async () => {
+  const cf = http.createServer((q, r) => {
+    if (q.url === '/api/instagram') { r.writeHead(200, { 'content-type': 'application/json' }); return r.end(JSON.stringify({ username: 'basaltmedia.ba', posts: [
+      { id: '1', type: 'VIDEO', src: '/api/media/1', thumb: '/api/media/1/thumb', caption: 'c', permalink: 'p', time: 't', children: [] },
+      { id: '3', type: 'CAROUSEL_ALBUM', src: null, thumb: '/api/media/31', caption: '', permalink: 'p3', time: 't', children: [{ id: '31', type: 'IMAGE', src: '/api/media/31', thumb: '/api/media/31' }] },
+      { id: '9', type: 'IMAGE', src: 'https://evil.example/x', thumb: 'https://evil.example/x', children: [] }] })) }
+    r.writeHead(200, { 'content-type': q.url.endsWith('/1') ? 'video/mp4' : 'image/jpeg' }); r.end('0123456789');
+  });
+  await new Promise(r => cf.listen(18904, r));
+  const www = join(dir, 'www2'); execFileSync('node', ['spakuj-leftor.mjs', www]);
+  const kod = `require '${www}/_jezgro.php'; $f = osvjezi(); skini($f, true, 20); echo json_encode(javno($f));`;
+  const izlaz = await new Promise((ok, ne) => { let s = ''; const p = spawn('php', ['-r', kod], { env: { ...process.env, BASALT_PODACI: join(dir, 'pod2'), BASALT_REZERVA: 'http://127.0.0.1:18904' } }); p.stdout.on('data', x => s += x); p.on('close', () => ok(s)); p.on('error', ne) });
+  cf.close(); cf.closeAllConnections();
+  const d = JSON.parse(izlaz);
+  assert.deepEqual(d.posts.map(p => [p.id, p.src, p.thumb]), [['1', '/media/ig/1.mp4', '/media/ig/1-t.jpg'], ['3', null, '/media/ig/31.jpg']]);
 });

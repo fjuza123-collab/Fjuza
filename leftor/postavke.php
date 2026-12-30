@@ -41,7 +41,7 @@ try {
       $uspjeh[] = 'Instagram je povezan: @' . ($ja['username'] ?? '') . '.';
     }
   }
-  $f = feed(); $ig = uzmi('token') ? ($f ? '@' . $f['username'] . ', objava: ' . count($f['posts']) : 'token je upisan, objave još nisu stigle') : 'nije povezan';
+  $f = feed(); $ig = uzmi('token') || $f ? ($f ? '@' . $f['username'] . ', objava: ' . count($f['posts']) . (uzmi('token') ? '' : ' (preko Cloudflare sajta)') : 'token je upisan, objave još nisu stigle') : 'nije povezan';
 } catch (Greska $e) { http_response_code($e->status); $greska = $e->getMessage(); }
 catch (Throwable $e) { http_response_code(500); error_log('BASALT: ' . $e->getMessage()); $greska = $e instanceof RuntimeException && !($e instanceof PDOException) ? $e->getMessage() . '.' : 'Greška na serveru.'; }
 ?><!DOCTYPE html>

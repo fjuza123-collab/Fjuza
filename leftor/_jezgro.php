@@ -6,6 +6,8 @@ error_reporting(E_ALL); ini_set('display_errors', '0'); ini_set('log_errors', '1
 define('KORIJEN', __DIR__);
 define('PODACI', getenv('BASALT_PODACI') ?: dirname(__DIR__) . '/basalt-podaci');
 define('IG_API', getenv('BASALT_IG_API') ?: 'https://graph.instagram.com');
+/* Dok ovdje nema tokena, objave dolaze s naše Cloudflare verzije sajta, koja je već povezana s Instagramom. */
+define('REZERVA', getenv('BASALT_REZERVA') !== false ? getenv('BASALT_REZERVA') : 'https://basalt-media.basaltmedia.workers.dev');
 const DAN = 86400000, SESIJA = 30 * DAN, SVJEZE = 900000, USTAJALO = 43200000, OBNOVI_TOKEN = 7 * DAN, NAJVECI_FAJL = 104857600;
 const POLJA = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,children{id,media_type,media_url,thumbnail_url}';
 const EKST = ['image/jpeg' => 'jpg', 'image/webp' => 'webp', 'image/png' => 'png', 'video/mp4' => 'mp4'];
@@ -85,14 +87,30 @@ function token() {
 }
 function feed() { $f = uzmi('feed'); return $f ? json_decode($f, true) : null; }
 
+function izRezerve() {
+  if (!REZERVA) throw new RuntimeException('Token nije postavljen');
+  $c = curl_init(REZERVA . '/api/instagram');
+  curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 6, CURLOPT_TIMEOUT => 15, CURLOPT_FOLLOWLOCATION => false]);
+  $d = json_decode((string) curl_exec($c), true); $status = curl_getinfo($c, CURLINFO_HTTP_CODE); unset($c);
+  if ($status !== 200 || empty($d['posts']) || !is_array($d['posts'])) throw new RuntimeException("Rezerva: $status");
+  $m = function ($x) {
+    $v = ($x['type'] ?? '') === 'VIDEO'; $u = function ($p) { return is_string($p) && preg_match('~^/api/media/\d+(/thumb)?$~D', $p) ? REZERVA . $p : null; };
+    return ['id' => (string) ($x['id'] ?? ''), 'media_type' => $x['type'] ?? '', 'media_url' => $u($x['src'] ?? null), 'thumbnail_url' => $v ? $u($x['thumb'] ?? null) : null];
+  };
+  return ['kad' => sad(), 'username' => (string) ($d['username'] ?? ''), 'posts' => array_map(function ($p) use ($m) {
+    return $m($p) + ['caption' => $p['caption'] ?? '', 'permalink' => $p['permalink'] ?? '', 'timestamp' => $p['time'] ?? '', 'children' => ['data' => array_map($m, $p['children'] ?? [])]];
+  }, $d['posts'])];
+}
+
 /* Povuče objave. Nove sličice skine prije nego što objave postanu vidljive, pa ih posjetilac ne čeka. */
 function osvjezi($rok = 25) {
   stavi('zadnji_pokusaj', sad());
   $t = token();
-  if (!$t) throw new RuntimeException('Token nije postavljen');
-  $ja = api('/me', ['fields' => 'username', 'access_token' => $t]);
-  $lista = api('/me/media', ['fields' => POLJA, 'limit' => '50', 'access_token' => $t]);
-  $f = ['kad' => sad(), 'username' => $ja['username'] ?? '', 'posts' => $lista['data'] ?? []];
+  if ($t) {
+    $ja = api('/me', ['fields' => 'username', 'access_token' => $t]);
+    $lista = api('/me/media', ['fields' => POLJA, 'limit' => '50', 'access_token' => $t]);
+    $f = ['kad' => sad(), 'username' => $ja['username'] ?? '', 'posts' => $lista['data'] ?? []];
+  } else $f = izRezerve();
   skini($f, false, $rok);
   stavi('feed', json_encode($f));
   return $f;
@@ -112,7 +130,7 @@ function svi($f) {
 }
 function dozvoljen($url) {
   $h = parse_url($url, PHP_URL_HOST); $s = parse_url($url, PHP_URL_SCHEME);
-  return ($s === 'https' && preg_match('/\.(cdninstagram\.com|fbcdn\.net)$/', (string) $h)) || $h === parse_url(IG_API, PHP_URL_HOST);
+  return ($s === 'https' && preg_match('/\.(cdninstagram\.com|fbcdn\.net)$/', (string) $h)) || $h === parse_url(IG_API, PHP_URL_HOST) || (REZERVA && $h === parse_url(REZERVA, PHP_URL_HOST));
 }
 function fajl($id, $thumb) {
   if (!ctype_digit((string) $id)) return null;
