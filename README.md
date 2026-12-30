@@ -55,6 +55,8 @@ Ista stranica radi i bez Cloudflarea: `leftor/` je isti server u PHP-u (7.2+, do
 2. Kad domena i SSL rade, otvori `/postavke`, upiši tu šifru, novu lozinku za `/admin` i Instagram token. Šifra poslije toga ne vrijedi.
 3. Lozinka i token se kasnije mijenjaju na istoj adresi, uz trenutnu lozinku.
 
+Leftor to radi i bez ZIP-a: cPanel > **Git Version Control** drži kopiju ovog repoa, pa je nova objava `Update from Remote` i `Deploy HEAD Commit` (`.cpanel.yml`). U `leftor/_sifra.php` je samo hash šifre za postavljanje.
+
 Baza je u folderu `basalt-podaci` pored `public_html`, pa je nova objava ne dira. Ne briši ga: tu su poruke, kalendar i token.
 Zaboravljena lozinka: u `basalt-podaci` napravi prazan fajl `reset.txt`, pa `/postavke` opet traži šifru za postavljanje iz zadnjeg paketa.
 Objave se osvježavaju same kad neko otvori sajt, najviše jednom u 15 minuta. Slike i video se čuvaju u `media/ig`.

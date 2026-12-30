@@ -1,0 +1,8 @@
+---
+# Leftor (cPanel > Git Version Control > Manage > Deploy HEAD Commit): prekopira sajt u public_html.
+deployment:
+  tasks:
+    - export CILJ=$HOME/public_html
+    - /bin/cp -R public/. $CILJ/
+    - /bin/cp -R leftor/. $CILJ/
+    - /bin/rm -f $CILJ/_headers $CILJ/media/README.txt
