@@ -1,5 +1,5 @@
 <!-- {"naslov":"Radovi | BASALT Media","opis":"Promo videi, eventi, muzički spotovi, kadrovi iz zraka i fotografija iz Tuzle."} -->
-<section class="vrh"><picture><source media="(max-width:640px)" srcset="media/vrh1-mobitel.webp"><img src="media/vrh1.webp" width="1280" height="720" alt="" fetchpriority="high"></picture><div class="sir"><p>Snimljeno, montirano, objavljeno</p><h1>Radovi</h1></div></section>
+<section class="vrh"><div class="prizor zid" data-zid="5" aria-hidden="true"></div><div class="sir"><p>Snimljeno, montirano, objavljeno</p><h1>Radovi</h1></div></section>
 
 <section class="sir">
   <div class="glava"><h2>Video</h2><p>Snima i montira Fariz Alihodžić</p></div>
@@ -23,11 +23,11 @@
   <div class="poziv">
     <h2>Radimo nešto?</h2>
     <div><p>Pošalji nam datum i mjesto, ili čime se baviš. Javljamo se s cijenom i planom.</p>
-    <p class="akcije"><a class="btn" href="kontakt.html#poruka" data-poruka>Ispričaj nam ideju</a><a class="btn linija" data-dm>Piši na Instagram</a></p></div>
+    <p class="akcije"><a class="btn" href="kontakt.html#poruka" data-poruka>Zatraži ponudu</a><a class="btn linija" data-dm>Piši na Instagram</a></p></div>
   </div>
 </section>
-<dialog id="prikaz" aria-label="Objava s Instagrama">
-  <button id="zatvori">Zatvori</button>
+<dialog id="prikaz" tabindex="-1" aria-label="Objava s Instagrama">
+  <button class="tiho x" id="zatvori" aria-label="Zatvori">✕</button>
   <div class="traka" id="traka"></div>
   <div class="opis"><p id="tekst"></p><div id="listaj" hidden><button class="btn linija" data-k="-1">Prethodna</button><button class="btn linija" data-k="1">Sljedeća</button></div><a class="btn" id="original">Otvori na Instagramu</a></div>
 </dialog>

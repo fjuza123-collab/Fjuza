@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 const okvir = readFileSync('strane/_okvir.html', 'utf8');
 const stil = readFileSync('strane/_stil.css', 'utf8').replace(/\/\*.*?\*\//gs, '').replace(/\n+/g, '');
 const obrazac = readFileSync('strane/_obrazac.html', 'utf8');
-const PROZOR = `<dialog class="prozor" id="pisi" aria-labelledby="pisi-n"><button class="tiho x" aria-label="Zatvori">✕</button><h2 id="pisi-n">Šta imaš na umu?</h2>\n${obrazac}</dialog>\n`;
+const PROZOR = `<dialog class="prozor" id="pisi" aria-labelledby="pisi-n"><button class="tiho x" aria-label="Zatvori">✕</button><h2 id="pisi-n">Zatraži ponudu</h2>\n${obrazac}</dialog>\n`;
 const skripta = readFileSync('strane/_skripta.js', 'utf8').replace(/^\s*\/\*.*?\*\/\s*$/gms, '').replace(/^\s+/gm, '');
 for (const f of readdirSync('strane').filter(f => !f.startsWith('_') && f.endsWith('.html'))) {
   const s = readFileSync(`strane/${f}`, 'utf8'), kraj = s.indexOf('-->');

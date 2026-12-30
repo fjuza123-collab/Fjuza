@@ -4,17 +4,18 @@ const SAJT = {
   email: 'basaltmedia.ba@gmail.com',
   telefon: '060 303 7741',
 };
-/* Kolona dobija najnoviju objavu koja u opisu ima neki od ovih hashtagova. */
+/* Kolona dobija najnoviju objavu koja u opisu ima neki od ovih hashtagova.
+   Dok takve nema, stoji objava iz trećeg polja: to je oznaka iz linka, instagram.com/p/OZNAKA/. */
 const VIDEI = [
-  ['Promo video', ['promovideo', 'promo', 'marketing', 'reklama']],
-  ['VAG Fest i eventi', ['vagfest', 'event', 'eventi', 'aftermovie']],
-  ['Iz zraka', ['dron', 'drone', 'dji', 'izzraka']],
-  ['Muzički spotovi', ['muzickispot', 'spot', 'musicvideo']],
+  ['Promo video', ['promovideo', 'promo', 'marketing', 'reklama'], 'DeE968dqmnJ'],
+  ['VAG Fest i eventi', ['vagfest', 'event', 'eventi', 'aftermovie'], 'DcGaDOqq4SS'],
+  ['Iz zraka', ['dron', 'drone', 'dji', 'izzraka'], 'DhfZlzPRywl'],
+  ['Muzički spotovi', ['muzickispot', 'spot', 'musicvideo'], 'DgiL9TRMJgf'],
 ];
 const FOTKE = [
   ['Automobili', ['carphotography', 'auta', 'automobili', 'cars']],
-  ['Portreti i maturanti', ['portret', 'portreti', 'portrait', 'matura', 'maturanti']],
-  ['Eventi', ['vagfest', 'event', 'eventi']],
+  ['Portreti i maturanti', ['portret', 'portreti', 'portrait', 'matura', 'maturanti'], 'DYuxAeWCrtW'],
+  ['Eventi', ['vagfest', 'event', 'eventi'], 'DcuAA8EkSsi'],
   ['Proizvodi', ['proizvod', 'proizvodi', 'productphotography', 'sat', 'satovi']],
 ];
 /* Pločice koje stoje dok Instagram nije povezan ili ne odgovara. */
@@ -103,7 +104,7 @@ if (o) {
    a video dolazi kad je stranica gotova, miruje kad nije na ekranu i ne ide ako je uključena ušteda ili smanjeno kretanje */
 const hero = $('hero');
 if (hero && !mirno && !navigator.connection?.saveData) {
-  const uspravno = matchMedia('(max-width:1100px) and (orientation:portrait)');
+  const uspravno = matchMedia('(max-width:640px)');
   let vidi = true;
   const pusti = () => vidi && hero.src && hero.play().catch(() => {});
   const ucitaj = () => { hero.classList.remove('ide'); hero.src = uspravno.matches ? 'media/hero-mobile.mp4' : 'media/hero.mp4'; pusti() };
@@ -116,6 +117,34 @@ if (hero && !mirno && !navigator.connection?.saveData) {
     addEventListener('touchend', pusti, { once: true, passive: true });
   }, 300);
   document.readyState === 'complete' ? kreni() : addEventListener('load', kreni);
+}
+
+/* zid objava na vrhu: prvo boje, a slike s Instagrama ulaze preko njih */
+const zid = document.querySelector('[data-zid]');
+const puniZid = objave => {
+  const n = +zid.dataset.zid, slike = objave.map(x => x.thumb).slice(0, 12), po = n > 1 ? 4 : 5;
+  zid.replaceChildren(...Array.from({ length: n }, (_, s) => {
+    const red = Array.from({ length: po }, (_, i) => { const p = el('i', { className: 'b' + ((s * 2 + i) % 5 + 1) }); const src = slike[(s * po + i) % slike.length]; if (src) p.append(el('img', { src, alt: '', decoding: 'async' })); return p });
+    return el('div', {}, ...red, ...red.map(x => x.cloneNode(true)));
+  }));
+};
+if (zid) puniZid([]);
+
+/* ulazak na stranicu, jednom po elementu; ono što je već na ekranu ili iznad njega ne diramo */
+if (!mirno && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(l => {
+    let red = 0;
+    for (const x of l) {
+      const e = x.target, iznad = x.boundingClientRect.bottom < 0;
+      if (!x.isIntersecting && !iznad) continue;
+      io.unobserve(e);
+      if (iznad) { e.classList.remove('ulaz'); continue }
+      e.style.setProperty('--cek', red++ * .08 + 's'); e.classList.add('tu');
+      setTimeout(() => { e.classList.remove('ulaz', 'tu'); e.style.removeProperty('--cek') }, 1000 + red * 80);
+    }
+  }, { rootMargin: '0px 0px -7% 0px' });
+  for (const e of document.querySelectorAll('.glava,.par>*,.stubovi,.fotke,.tri>*,.grupa>div,.put>*,.film,.redovi>*,.plohe>*,.bento>*,.ljudi>*,.poziv'))
+    if (e.getBoundingClientRect().top > innerHeight) { e.classList.add('ulaz'); io.observe(e) }
 }
 
 /* odsjaj na glavnim dugmadima i svjetlo koje prati miš po karticama */
@@ -132,17 +161,21 @@ const naziv = o => (o.caption || '').split('\n')[0].slice(0, 110) || 'Objava s I
 const tagovi = o => new Set(((o.caption || '').toLowerCase().match(/#[\p{L}\p{N}_]+/gu) || []).map(t => t.slice(1).normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd')));
 
 const prikaz = $('prikaz'), radovi = $('videi');
-if (radovi) {
+if (radovi || zid) {
 function prikazi(o) {
   const dijelovi = o.children?.length ? o.children : [o];
   $('traka').replaceChildren(...dijelovi.map(d => d.type === 'VIDEO' && d.src
-    ? el('video', { src: d.src, poster: d.thumb || '', controls: true, playsInline: true, loop: true, autoplay: dijelovi.length === 1 })
+    ? el('video', { src: d.src, poster: d.thumb || '', controls: true, playsInline: true, loop: true, preload: 'metadata' })
     : el('img', { src: d.thumb || d.src || '', alt: naziv(o) })));
   $('listaj').hidden = dijelovi.length < 2;
   $('tekst').textContent = o.caption || '';
   $('original').href = o.permalink;
-  prikaz.showModal();
+  $('original').textContent = o.type === 'VIDEO' && !o.src ? 'Pogledaj video na Instagramu' : 'Otvori na Instagramu';
+  prikaz.showModal(); prikaz.focus(); $('traka').scrollLeft = 0; document.querySelector('.opis').scrollTop = 0;
+  // u samom kliku, jer iPhone inače ne da zvuk
+  if (dijelovi.length === 1) $('traka').querySelector('video')?.play().catch(() => {});
 }
+if (prikaz) {
 const zatvori = () => prikaz.close();
 $('zatvori').onclick = zatvori;
 prikaz.onclick = e => { if (e.target === prikaz) zatvori() };
@@ -150,10 +183,12 @@ prikaz.onclose = () => $('traka').replaceChildren();
 const listaj = s => $('traka').scrollBy({ left: s * $('traka').clientWidth, behavior: mirno ? 'auto' : 'smooth' });
 $('listaj').onclick = e => e.target.dataset.k && listaj(+e.target.dataset.k);
 prikaz.onkeydown = e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s && e.target.tagName !== 'VIDEO') listaj(s) };
+}
 
 function slika(o) {
   const img = el('img', { src: o.thumb, alt: '', loading: 'lazy', decoding: 'async' });
   img.onerror = () => img.replaceWith(znak('znak'));
+  if (!mirno) img.onload = () => img.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-out' });
   return img;
 }
 /* dok nema objave: kadar iz naše reklame ili znak */
@@ -173,12 +208,13 @@ function polje(klasa, ime, o) {
 }
 function rasporedi(objave) {
   const uzeto = new Set();
-  const nadji = (lista, uslov) => lista.map(([ime, trazi]) => {
-    const o = objave.find(o => !uzeto.has(o.id) && uslov(o) && trazi.some(t => tagovi(o).has(t)));
+  const nadji = (lista, uslov) => lista.map(([ime, trazi, izbor]) => {
+    const o = objave.find(o => !uzeto.has(o.id) && uslov(o) && trazi.some(t => tagovi(o).has(t)))
+      || izbor && objave.find(o => !uzeto.has(o.id) && o.permalink.split('/').includes(izbor));
     if (o) uzeto.add(o.id);
     return [ime, o];
   });
-  $('videi').replaceChildren(...nadji(VIDEI, o => o.type === 'VIDEO').map(([i, o]) => polje('stub', i, o)));
+  $('videi')?.replaceChildren(...nadji(VIDEI, o => o.type === 'VIDEO').map(([i, o]) => polje('stub', i, o)));
   $('fotke')?.replaceChildren(...nadji(FOTKE, o => o.type !== 'VIDEO').map(([i, o]) => polje('foto', i, o)));
 }
 function mreza(objave) {
@@ -203,10 +239,20 @@ function rezerva() {
     a.href = document.querySelector('[data-ig]').href; return a;
   }));
 }
-rasporedi([]); rezerva();
-fetch('api/instagram').then(r => r.ok ? r.json() : Promise.reject(r.status)).then(d => {
+if (radovi) { rasporedi([]); rezerva() }
+const slozi = d => {
   if (/^[\w.]+$/.test(d.username || '')) linkovi(d.username);
+  if (zid && d.posts.length) puniZid(d.posts);
+  if (!radovi) return;
   rasporedi(d.posts); if (d.posts.length) mreza(d.posts); else rezerva();
+};
+/* zapamćene objave se crtaju odmah: kad se vratiš nazad, stranica je iste visine i ostaneš gdje si bio */
+let staro = null;
+try { staro = sessionStorage.getItem('objave'); if (staro) slozi(JSON.parse(staro)) } catch { staro = null }
+fetch('api/instagram').then(r => r.ok ? r.text() : Promise.reject(r.status)).then(t => {
+  if (t === staro) return;
+  slozi(JSON.parse(t));
+  try { sessionStorage.setItem('objave', t) } catch {}
 }).catch(() => {}); // ostaju pločice, sajt radi i bez Instagrama
 }
 }

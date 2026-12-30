@@ -57,7 +57,7 @@ Baza za poruke i kalendar napravi se sama pri prvoj objavi.
 ## Kako objave dolaze na sajt
 
 - **Najnovije**: zadnjih 50 objava, automatski.
-- **Video i Foto**: svaka kolona uzima najnoviju objavu s njenim hashtagom u opisu.
+- **Video i Foto**: svaka kolona uzima najnoviju objavu s njenim hashtagom u opisu. Dok takve nema, stoji ručno izabrana objava (treće polje u listi).
 
 | Kolona | Hashtagovi |
 |---|---|
